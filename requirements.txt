@@ -1,0 +1,8 @@
+# LiveRF desktop app. Python 3.10 - 3.13.
+PySide6>=6.6
+pyqtgraph>=0.13.7
+numpy>=1.24
+scipy>=1.10
+pyzmq>=25
+probeinterface>=0.2.21
+orjson>=3.9    # optional, faster spike message parsing

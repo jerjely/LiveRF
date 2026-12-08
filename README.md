@@ -1,0 +1,167 @@
+# LiveRF
+
+Live receptive fields from Open Ephys and VisRig. Press **Find receptive fields** and VisRig plays sparse noise (RFM) while LiveRF maps the receptive field of every Neuropixels channel. You see the SC on the probe within minutes, check each channel's ON and OFF maps, and with **Centre stimuli here** move VisRig's RF spot finder (and, if you want, the SC battery locations) onto the recorded cells.
+
+![Main window after Find receptive fields on the simulator: the probe coloured by RF type, ON and OFF maps of one channel, its RF on the screen, RF centre against depth](docs/screenshots/main.png)
+
+It also runs an **adaptive stimulus search** (see *Stimulus search* below): VisRig plays small stimuli in the receptive fields, at several places of the RF band at once, and LiveRF works out, one dimension at a time, which contrast, temporal frequency, colour, direction, speed and blob size the cells there prefer. A short **recorded battery** of the preferred stimuli and their opposites then goes into the Open Ephys recording for the analysis after Kilosort, and LiveRF starts and stops that recording itself.
+
+![Stimulus search: the RF band tiled into targets, tuning curves for one target after all six steps](docs/screenshots/search.png)
+
+![All units: every channel of every target scored on its own, exportable as CSV](docs/screenshots/units.png)
+
+![All receptive fields of the recording on the screen, with the search targets](docs/screenshots/targets.png)
+
+## How it works
+
+```
+ Open Ephys PC                                             VisRig PC
+ ┌──────────────────────────────┐                         ┌─────────────────────┐
+ │ OneBox → … → Spike Detector  │   UDP 47610 / 47611     │ VisRig              │
+ │        → ZMQ Interface (5556)│ ◄─────────────────────► │  run_start / run_end│
+ │              │ spikes + TTLs │   direct Ethernet cable │  RF spot ← set_spot │
+ │              ▼               │                         └─────────────────────┘
+ │ LiveRF                       │
+ └──────────────────────────────┘
+```
+
+1. The Open Ephys **ZMQ Interface** plugin streams spikes (from the Spike Detector) and TTL events. LiveRF subscribes only to those, so the continuous data never crosses the socket.
+2. **VisRig** tells LiveRF that an RFM run is starting, before the first TTL edge. It sends the frames file's size and a checksum of its first frame, the repeats, and the screen geometry.
+3. Each TTL edge marks the onset of a sparse-noise frame. VisRig's RFM TTL toggles every frame; with an odd number of frames it stays high from one repeat into the next, and LiveRF accounts for that. For every frame and channel, LiveRF counts spikes in a few latency windows (0–50, 50–100, 100–150, 150–250 ms).
+4. **Maps:** for each channel it builds a spike-weighted average of the ON (white) and OFF (black) parts of the frames, as a z-score against the mean stimulus.
+5. **RF score:** the same spike counts are paired with frames shifted by ⅕, ⅖, ⅗ and ⅘ of the stack. These null maps keep each channel's rate and burstiness but lose any receptive field. Score = the channel's best map peak ÷ its mean null peak. Noise channels sit near 1.0; at **1.5 and up** it counts as an RF. That threshold can be changed in Setup.
+6. Each RF gets a fitted centre, size and orientation, plus a polarity: ON, OFF or ON-OFF.
+7. **Eye position:** while VisRig's eye camera runs, VisRig sends the median pupil position for every sparse-noise frame. LiveRF converts the pupil shift to eye rotation (rotation = asin(shift / pupil rotation radius), ~1.25 mm for the mouse eye by default). It then shifts each frame by that rotation before averaging, so the maps are in **eye coordinates** relative to where the eye rested at the start (the median of the first 30 frames with a pupil). Frames with a blink or the eye more than 20° away are left out.
+
+With simulated saccades (fixations broken every 1.5–5 s, ±7° horizontally), the eye correction found RFs on 73–79 of 80 units instead of 43–48 without it. The median centre error was 1.5–2.2° corrected and 3.3–3.6° uncorrected. **Setup → Eye-position correction** switches it on or off and rebuilds the maps from the stored spike counts, so you can compare the two on your own data.
+
+In a simulation without eye movements, with a 400-frame stack shown 3 times (VisRig's default number of repeats), LiveRF found the RF on 85–100% of the unit channels. The median centre error was 2–3° with 2.5° map pixels, and about 1% of noise-only channels were falsely flagged. A run with 1 repeat finds fewer RFs, so the maps keep adding up across RFM runs until **Setup → Clear maps**.
+
+**What it does not do:** the live "units" are threshold crossings per channel (multi-unit activity), not Kilosort clusters. That is fine for finding RFs and centring stimuli; single units still come from the offline sorting. Map size also includes the size of the sparse objects, so RFs look somewhat larger than they are.
+
+## Install
+
+Download from the [latest release](https://github.com/jerjely/LiveRF/releases/latest):
+
+| Computer | File | How |
+|---|---|---|
+| Windows 10/11 (the Open Ephys PC) | `LiveRF-<version>-Windows-setup.exe` | Run it. It installs for your user only, so no admin rights are needed. If SmartScreen warns you, click **More info → Run anyway**. |
+| Mac with an M-series chip | `LiveRF-<version>-macOS-AppleSilicon.pkg` | Open it. If macOS blocks it: **System Settings → Privacy & Security → Open Anyway**. For the simulator and saved maps. |
+| Mac with an Intel chip | `LiveRF-<version>-macOS-Intel.pkg` | Same as above. |
+
+### From source
+
+On the Open Ephys PC, with Python 3.10–3.13: run `install_windows.bat`, then `run_windows.bat`. This uses `.venv`, or a conda env called `liverf` if you make one. For a conda env instead:
+
+```
+conda create -n liverf python=3.12
+conda activate liverf
+pip install -r requirements.txt
+python live_rf.py
+```
+
+`python live_rf.py --selftest` runs the offline checks. They need no rig or network and finish in under a minute.
+
+## Try it without the rig
+
+**Tools → Start simulator** starts a fake Open Ephys and a fake VisRig. The fake Open Ephys sends exactly the ZMQ Interface's message format; the fake VisRig sends the same link messages as VisRig. They drive synthetic SC units with real receptive fields, which respond to a generated sparse-noise stack. Press **Find receptive fields**: the fake VisRig plays 60 s sparse-noise runs, the probe lights up, the maps fill in, and **All RFs → Centre stimuli here** sends the centre back to the fake VisRig (shown in the log). The fake VisRig also plays the stimulus search and the recorded battery, and a fake Open Ephys HTTP server shows the recording being started and stopped. Stopping the simulator restores your real connection settings.
+
+The simulated units sit like a typical recording: one long single shank (Neuropixels 1.0 layout), 126 units in an SC band whose azimuth follows depth (−55° to +48°), elevation −15° to −38°, RFs ~10.6° wide. Each unit has known tuning (contrast, TF, colour, direction, speed, and a centre–surround blob-size preference). **Tools → Start simulator with an RF table (CSV)…** uses your own RFs instead: a CSV with `azi`, `ele`, `diam` (FWHM, deg) and optionally `depth` (µm from the tip), `channel`, `kind` (ON / OFF / ON-OFF). The `_rfs.csv` LiveRF writes with **File → Save maps and RF table** works as it is, so a real recording's RFs can be replayed. `examples/rf_table_example.csv` shows the format. On the command line: `python live_rf.py --sim --rf-csv my_rfs.csv`.
+
+`sim_windows.bat` (or `python live_rf.py --sim`) runs the simulator in a console. You can also run it on the VisRig PC with `--liverf-host <Open Ephys PC IP>` to test the network link.
+
+## Open Ephys setup (GUI 1.x)
+
+1. Plugin Installer (Ctrl+P): **Neuropixels PXI** (installs the OneBox plugin too) and **ZMQ Interface**. The OneBox needs FTDI D3XX driver **1.3.0.10**; 1.4.0.0 does not work with it.
+2. Signal chain per probe: **OneBox → Record Node → (filter / CAR) → Spike Detector → ZMQ Interface**.
+3. **Spike Detector:** Configure → count **384**, type *single electrode* → +. Threshold type **MED** (multiple of each channel's median) works well. LiveRF reads the channel from the trailing number of each electrode's name ("Electrode 17" → channel 16). If you rename electrodes, keep the number at the end. Unknown names are shown in the status bar.
+4. **ZMQ Interface:** one per probe stream, set to that stream. Ports 5556 for ProbeA and 5558 for ProbeB (each uses its port and the next one for heartbeats). LiveRF shows up in the plugin's client list, green while it runs.
+5. **Stimulus TTL:** the ZMQ Interface only forwards TTLs of the stream it is set to. Use either the probe stream that carries the TTL, or an extra ZMQ Interface on the stream with the TTL input (add it as a source in LiveRF). Then pick that source and line in **Setup → Connections**. The **TTL chip** in the header lists the lines where edges arrive, so a wrong line is easy to spot.
+6. **Probe layout** (Setup → Connections → *Probe*, one per stream):
+   - **Auto** (default): LiveRF reads the probe Open Ephys is using on this PC from its live config (`%LOCALAPPDATA%\Open Ephys\configs-api10\recoveryConfig.xml`), with the real site positions. It re-checks every few seconds, so swapping a 4-shank NP2.0 for a single-shank probe (or changing the electrode configuration) is picked up by itself; the log says *"probe layout changed in Open Ephys"*. The maps are kept, only positions, shanks and depths change.
+   - **Neuropixels 1.0 (1 shank)**, **Neuropixels 2.0, 1 shank**, **Neuropixels 2.0, 4 shanks**: bank-0 layouts, for when Open Ephys runs on another PC.
+   - A **settings.xml** of a recording with the same probe configuration (*settings.xml…*) overrides both.
+   The log shows which layout each stream uses at start-up (channels, shanks, depth span).
+
+## VisRig setup
+
+**Find receptive fields** (right panel) asks VisRig to play sparse noise and maps the RFs; it plays another run only while the number of RF channels still grows clearly (at most 4 runs), then stops. **Map more** adds one more run to the maps (weak or missing RFs); **Stop** ends it, keeping the maps. Mapping only runs when you ask - starting RFM in VisRig by hand works as before.
+
+**Open Ephys recording from VisRig:** when a VisRig run is ticked for recording (and always for the recorded battery), VisRig asks LiveRF first. LiveRF starts the Open Ephys recording through Open Ephys's HTTP server (**File → HTTP server** on in Open Ephys), names the folder after VisRig's run name, waits 10 s, then lets VisRig start the stimulus, and stops the recording 10 s after the run ends (back to acquiring, so the live maps keep going). A recording you started by hand is left alone. The **Rec** chip in the header shows it; **Setup → Connections → VisRig** has the on/off switch and the padding times.
+
+VisRig (from the version with the LiveRF link): **Rig setup → LiveRF link**. Tick it and enter the Open Ephys PC's IP. In LiveRF, **Setup → Connections → VisRig PC** = the VisRig PC's IP. Then load the **same sparse-noise .npy** VisRig uses (**File → Load sparse-noise frames**). Copy the file to the Open Ephys PC once; LiveRF checks it is the same file. Binned frames are cached, so loading is quick from the second time on.
+
+**Network:** connect the two PCs with a direct Ethernet cable and give each a fixed IP, e.g. 192.168.10.1 (Open Ephys / LiveRF) and 192.168.10.2 (VisRig). Allow UDP **47610** (LiveRF) and **47611** (VisRig) in Windows Firewall on both PCs.
+
+## Eye position: setup and checks
+
+- In VisRig, **calibrate the pupil** (ruler, px/mm). Without it LiveRF cannot turn pupil pixels into degrees, and the Eye chip says *not calibrated*.
+- Keep the eye camera running during RFM runs. The Eye chip shows how many frames were shifted or left out, and the largest eye offset.
+- **Signs:** which way the pupil moves in the image when the eye looks to higher azimuth depends on where the camera sits. The defaults are pupil right = gaze to higher azimuth, and pupil up = gaze up. If unsure, record one RFM and switch the sign in **Setup → Connections → Eye position**; the maps are rebuilt from the stored counts. The right sign gives sharper maps and higher scores.
+- The camera stamps samples when they reach the PC, 30–100 ms after exposure, so some pupil samples are assigned to the next frame. That matters only for frames right after a saccade.
+- **Centre stimuli here** gives the RF in eye coordinates at the resting eye position. VisRig's stimuli are placed for that position too.
+
+## First rig day: checks
+
+- **TTL:** run a short RFM. The log should say *"N TTL edges, all matched"*. A mismatch means a wrong line or stream.
+- **Time base:** LiveRF converts every stream's sample numbers to seconds and assumes the TTL stream and the probe streams start together. That should hold for one OneBox, but check it: RFs should be sharpest in the 50–100 ms window for SC. If the best window is consistently 0–50 ms or 150–250 ms, the streams are offset.
+- **Screen delay:** if the photodiode or camera shows a fixed TTL → light delay, enter it in Setup (*Screen delay*). It is added to every frame onset.
+- **Memory:** maps for 2 × 384 channels with 2.5° pixels take about 400 MB of RAM. Larger map pixels use less.
+
+## Stimulus search (adequate stimulus)
+
+Select cells with receptive fields on the probe, then **Find the adequate stimulus…** (or Tools → Stimulus search).
+
+- **Targets - three modes:**
+  - **Tile the RF band (rounds)** (default): targets are placed where the RF centres are densest, every channel whose RF centre lies within half a target's diameter shares it, and targets are at least one RF diameter + a guard gap (moving-spot size + margin) apart, so no stimulus reaches a neighbouring target's RF. Uses every RF channel (or only the selected ones). **Next round** places new targets over the channels the earlier rounds did not cover - for a typical SC band (~11° RFs over ~100° azimuth) two rounds cover ~80 % and three ~90 % of the units.
+  - **Selected channels** (below).
+  - **Manual targets** (below).
+- **Every channel is scored on its own**: the search decisions use the target's pooled response, but every channel of a target gets its own tuning curves (Show → channel N) and a row in **All units** (exportable as CSV).
+- **Selected channels.** The selected channels are grouped by RF: channels whose RF centre lies inside a better channel's RF share that target and its stimulus; a channel whose RF would overlap a target without sharing its centre is left out (search it in another round). So targets never overlap: every target gets its own stimulus at the same time, and each is scored on its own spikes. The targets are drawn on the screen plot (T1, T2 …).
+- **One dimension at a time**, each starting from the best values so far:
+  1. **Contrast**: steady spot steps, brighter and darker, at several contrasts → polarity (ON / OFF / ON-OFF) and best contrast.
+  2. **Temporal frequency**: the spot flickers sinusoidally → preferred TF (the dashed line is the F1, the response at the flicker frequency).
+  3. **Colour**: a grey spot (all guns) vs blue only vs green only, on the grey background → green-blue index.
+  4. **Direction**: a moving spot crossing the RF in 8 directions, starting and ending just outside it → best direction, DSI, OSI.
+  5. **Speed**: the moving spot at several speeds along the best direction → preferred speed.
+  6. **Spatial (blob size)**: random black/white noise at even mean grey, smoothed with a Gaussian into blobs (like the lab's blurred-noise images), cut to a patch 1.5× the RF. Four blob sizes (σ = 0.5, 1.5, 3, 6°, editable), a new image 5 times a second, 2 s per trial → the preferred spatial scale per channel. The images are generated from a seed by the shared protocol file, so LiveRF and VisRig show identical images and sizes are in screen degrees.
+- **Recorded battery** (after a search): **Play recorded battery** sends one randomised block with each target's preferred stimuli - preferred step, preferred flicker, preferred moving spot (direction and speed), blobs at the preferred size - and, if ticked, their opposites (opposite polarity, null direction, the other colours, the most different blob size), with N repeats (default 10). VisRig records it as a normal run; LiveRF saves `Documents\LiveRF\<run name>_LiveRF_battery.json` (every trial, stimulus, label, and the search results it came from) and `..._battery_results.json` (the live responses) for the analysis after Kilosort.
+- **Scoring.** For every trial: spike rate during the stimulus minus the rate in the last 0.5 s of grey before it, summed over the target's channels. Conditions are tested against zero with a paired t-test (Bonferroni over the conditions of the dimension). If a target has no clear response yet, the block is repeated (up to *Max repeats*), then the search moves on.
+- **Results** per target: tuning plots, a summary (Copy / Save results… writes JSON + a text summary). Filled markers are significant conditions.
+- **VisRig** must support it: the search waits until VisRig's hello says it can (`caps: probe5`; a probe4 VisRig still works, without the blob block). What VisRig has to do is in `docs/VISRIG_STIMULUS_SEARCH.md`; the shared definitions are in `liverf/probe_protocol.py`.
+- **Manual targets**: tick *Manual targets instead* and type `azi, ele, diameter` (several separated by `;`), or press *VisRig spot*. No RF maps needed - for a cell found by hand, or to check VisRig's stimuli on the monitor. They are scored on the selected channels, or on all channels.
+- **Test with the real VisRig on simulated RFs**: Tools → Start simulator, wait for its RFM run, then **Tools → Stop simulator, keep its maps**. LiveRF reconnects to Open Ephys and the real VisRig but keeps the simulated RF maps (until new sparse-noise data arrive, or Setup → Clear maps), so tiling, rounds, the blob noise and the recorded battery are drawn by the real VisRig - check them on the monitor. The responses then come from Open Ephys, not from cells.
+- **Try it**: Tools → Start simulator, wait for the RFM run, select channels with RFs, Find the adequate stimulus…, Start. The simulated cells have known tuning, so you can check the results.
+
+The live "cells" are threshold crossings per channel, as for the maps; the search is for finding a cell's stimulus during the recording, the sorted units come offline.
+
+## Connections
+
+![Setup → Connections: Open Ephys streams and probe type, TTL line, VisRig address, Open Ephys recording control](docs/screenshots/connections.png)
+
+## Files
+
+**File → Save maps and RF table** writes:
+
+- `<run>_LiveRF.npz`: all accumulated sums (every map can be rebuilt), the results and the probe layout.
+- `<run>_LiveRF_rfs.csv`: one row per channel with probe, channel, position, polarity, score, RF centre (azimuth / elevation) and diameter.
+
+LiveRF uses the same screen degrees as VisRig (linear PsychoPy degrees, or azimuth / elevation in spherical mode), so its centres are the numbers VisRig's spot finder and the SC battery's azi / ele use.
+
+## Link protocol
+
+JSON over UDP (`liverf/link.py`, which is the same file as `visrig/liverf_link.py`). Messages that must arrive (`run_start`, `run_end`, `eye`, `set_spot`) are acknowledged and repeated until confirmed.
+
+| From | Message | Content |
+|---|---|---|
+| VisRig | `hello` (every 5 s) | version, geometry, RF spot, running, current RFM file facts |
+| VisRig | `run_start` | stimulus, run name, parameters, fps, geometry, RFM file facts, whether the eye camera runs |
+| VisRig | `eye` (~2 per second during RFM) | frame numbers in the run, median pupil x / y (camera px) per frame, valid flags, px/mm |
+| VisRig | `run_end` | summary (TTL edges sent, aborted …) |
+| VisRig | `spot` | RF spot position when it moves |
+| LiveRF | `set_spot` | azi, ele, optional diameter, `to_rows`: "" / "selected" / "all" |
+| LiveRF | `probe_block` | stimulus-search block: targets, trials (see `liverf/probe_protocol.py`) |
+| LiveRF | `probe_stop` | stop the block |
+| VisRig | `probe_refused` | block not played, with the reason |
+
+VisRig ignores `set_spot` while a stimulus is running.

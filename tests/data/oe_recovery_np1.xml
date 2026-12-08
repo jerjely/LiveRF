@@ -1,0 +1,2073 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<SETTINGS>
+  <INFO>
+    <VERSION>1.1.0</VERSION>
+    <PLUGIN_API_VERSION>10</PLUGIN_API_VERSION>
+    <DATE>7 Dec 2026 10:14:46</DATE>
+    <OS>Windows 10</OS>
+    <MACHINE name="DESKTOP-VK9KMEH" cpu_model="AMD Ryzen 7 2700X Eight-Core Processor"
+             cpu_num_cores="16"/>
+  </INFO>
+  <SIGNALCHAIN>
+    <PROCESSOR name="OneBox" insertionPoint="0" pluginName="OneBox" type="4"
+               index="1" libraryName="Neuropix-PXI" libraryVersion="2.1.1" processorType="2"
+               nodeId="100">
+      <PROCESSOR_PARAMETERS/>
+      <STREAM name="ProbeA-AP" description="Neuropixels AP band data stream"
+              sample_rate="30000.0" channel_count="384" device_name="Neuropixels 1.0">
+        <PARAMETERS/>
+      </STREAM>
+      <STREAM name="ProbeA-LFP" description="Neuropixels LFP band data stream"
+              sample_rate="2500.0" channel_count="384" device_name="Neuropixels 1.0">
+        <PARAMETERS/>
+      </STREAM>
+      <CUSTOM_PARAMETERS/>
+      <EDITOR isCollapsed="0" isDrawerOpen="0" displayName="OneBox" activeStream="0"
+              Type="Visualizer" tabText="OneBox">
+        <TAB Active="1"/>
+        <WINDOW Active="0"/>
+        <NEUROPIXELS_EDITOR MainSyncSlot="0" SendSyncAsContinuous="0" SyncDirection="0" SyncFreq="0">
+          <BASESTATION Directory="" Slot="16" NamingScheme="0" port1dock1="slot2-port1-1"
+                       port1dock2="slot2-port1-2" port2dock1="slot2-port2-1" port2dock2="slot2-port2-2"
+                       port3dock1="slot2-port3-1" port3dock2="slot2-port3-2" port4dock1="slot2-port4-1"
+                       port4dock2="slot2-port4-2"/>
+          <CUSTOM_PROBE_NAMES/>
+        </NEUROPIXELS_EDITOR>
+        <VISUALIZER_PARAMETERS/>
+        <CUSTOM_PARAMETERS>
+          <NP_PROBE slot="16" bs_firmware_version="SIM 0.0" bs_hardware_version="SIM 0.0"
+                    bs_serial_number="0" bs_part_number="Simulated BS" headstage_serial_number="0"
+                    headstage_part_number="Simulated headstage" flex_version="SIM0.0"
+                    flex_part_number="Simulated headstage" port="1" dock="1" probe_serial_number="28948291"
+                    probe_part_number="PRB_1_4_0480_1" probe_name="Neuropixels 1.0"
+                    num_adcs="32" custom_probe_name="28948291" ZoomHeight="100" ZoomOffset="50"
+                    apGainValue="500x" apGainIndex="3" lfpGainValue="250x" lfpGainIndex="2"
+                    electrodeConfigurationPreset="NONE" referenceChannel="Ext" referenceChannelIndex="0"
+                    filterCut="ON" filterCutIndex="1" visualizationMode="0" activityToView="0"
+                    isEnabled="1" isCalibrated="1">
+            <CHANNELS CH0="0" CH1="0" CH2="0" CH3="0" CH4="0" CH5="0" CH6="0" CH7="0"
+                      CH8="0" CH9="0" CH10="0" CH11="0" CH12="0" CH13="0" CH14="0"
+                      CH15="0" CH16="0" CH17="0" CH18="0" CH19="0" CH20="0" CH21="0"
+                      CH22="0" CH23="0" CH24="0" CH25="0" CH26="0" CH27="0" CH28="0"
+                      CH29="0" CH30="0" CH31="0" CH32="0" CH33="0" CH34="0" CH35="0"
+                      CH36="0" CH37="0" CH38="0" CH39="0" CH40="0" CH41="0" CH42="0"
+                      CH43="0" CH44="0" CH45="0" CH46="0" CH47="0" CH48="0" CH49="0"
+                      CH50="0" CH51="0" CH52="0" CH53="0" CH54="0" CH55="0" CH56="0"
+                      CH57="0" CH58="0" CH59="0" CH60="0" CH61="0" CH62="0" CH63="0"
+                      CH64="0" CH65="0" CH66="0" CH67="0" CH68="0" CH69="0" CH70="0"
+                      CH71="0" CH72="0" CH73="0" CH74="0" CH75="0" CH76="0" CH77="0"
+                      CH78="0" CH79="0" CH80="0" CH81="0" CH82="0" CH83="0" CH84="0"
+                      CH85="0" CH86="0" CH87="0" CH88="0" CH89="0" CH90="0" CH91="0"
+                      CH92="0" CH93="0" CH94="0" CH95="0" CH96="0" CH97="0" CH98="0"
+                      CH99="0" CH100="0" CH101="0" CH102="0" CH103="0" CH104="0" CH105="0"
+                      CH106="0" CH107="0" CH108="0" CH109="0" CH110="0" CH111="0" CH112="0"
+                      CH113="0" CH114="0" CH115="0" CH116="0" CH117="0" CH118="0" CH119="0"
+                      CH120="0" CH121="0" CH122="0" CH123="0" CH124="0" CH125="0" CH126="0"
+                      CH127="0" CH128="0" CH129="0" CH130="0" CH131="0" CH132="0" CH133="0"
+                      CH134="0" CH135="0" CH136="0" CH137="0" CH138="0" CH139="0" CH140="0"
+                      CH141="0" CH142="0" CH143="0" CH144="0" CH145="0" CH146="0" CH147="0"
+                      CH148="0" CH149="0" CH150="0" CH151="0" CH152="0" CH153="0" CH154="0"
+                      CH155="0" CH156="0" CH157="0" CH158="0" CH159="0" CH160="0" CH161="0"
+                      CH162="0" CH163="0" CH164="0" CH165="0" CH166="0" CH167="0" CH168="0"
+                      CH169="0" CH170="0" CH171="0" CH172="0" CH173="0" CH174="0" CH175="0"
+                      CH176="0" CH177="0" CH178="0" CH179="0" CH180="0" CH181="0" CH182="0"
+                      CH183="0" CH184="0" CH185="0" CH186="0" CH187="0" CH188="0" CH189="0"
+                      CH190="0" CH191="0" CH192="0" CH193="0" CH194="0" CH195="0" CH196="0"
+                      CH197="0" CH198="0" CH199="0" CH200="0" CH201="0" CH202="0" CH203="0"
+                      CH204="0" CH205="0" CH206="0" CH207="0" CH208="0" CH209="0" CH210="0"
+                      CH211="0" CH212="0" CH213="0" CH214="0" CH215="0" CH216="0" CH217="0"
+                      CH218="0" CH219="0" CH220="0" CH221="0" CH222="0" CH223="0" CH224="0"
+                      CH225="0" CH226="0" CH227="0" CH228="0" CH229="0" CH230="0" CH231="0"
+                      CH232="0" CH233="0" CH234="0" CH235="0" CH236="0" CH237="0" CH238="0"
+                      CH239="0" CH240="0" CH241="0" CH242="0" CH243="0" CH244="0" CH245="0"
+                      CH246="0" CH247="0" CH248="0" CH249="0" CH250="0" CH251="0" CH252="0"
+                      CH253="0" CH254="0" CH255="0" CH256="0" CH257="0" CH258="0" CH259="0"
+                      CH260="0" CH261="0" CH262="0" CH263="0" CH264="0" CH265="0" CH266="0"
+                      CH267="0" CH268="0" CH269="0" CH270="0" CH271="0" CH272="0" CH273="0"
+                      CH274="0" CH275="0" CH276="0" CH277="0" CH278="0" CH279="0" CH280="0"
+                      CH281="0" CH282="0" CH283="0" CH284="0" CH285="0" CH286="0" CH287="0"
+                      CH288="0" CH289="0" CH290="0" CH291="0" CH292="0" CH293="0" CH294="0"
+                      CH295="0" CH296="0" CH297="0" CH298="0" CH299="0" CH300="0" CH301="0"
+                      CH302="0" CH303="0" CH304="0" CH305="0" CH306="0" CH307="0" CH308="0"
+                      CH309="0" CH310="0" CH311="0" CH312="0" CH313="0" CH314="0" CH315="0"
+                      CH316="0" CH317="0" CH318="0" CH319="0" CH320="0" CH321="0" CH322="0"
+                      CH323="0" CH324="0" CH325="0" CH326="0" CH327="0" CH328="0" CH329="0"
+                      CH330="0" CH331="0" CH332="0" CH333="0" CH334="0" CH335="0" CH336="0"
+                      CH337="0" CH338="0" CH339="0" CH340="0" CH341="0" CH342="0" CH343="0"
+                      CH344="0" CH345="0" CH346="0" CH347="0" CH348="0" CH349="0" CH350="0"
+                      CH351="0" CH352="0" CH353="0" CH354="0" CH355="0" CH356="0" CH357="0"
+                      CH358="0" CH359="0" CH360="0" CH361="0" CH362="0" CH363="0" CH364="0"
+                      CH365="0" CH366="0" CH367="0" CH368="0" CH369="0" CH370="0" CH371="0"
+                      CH372="0" CH373="0" CH374="0" CH375="0" CH376="0" CH377="0" CH378="0"
+                      CH379="0" CH380="0" CH381="0" CH382="0" CH383="0"/>
+            <ELECTRODE_XPOS CH0="27" CH1="59" CH2="11" CH3="43" CH4="27" CH5="59" CH6="11"
+                            CH7="43" CH8="27" CH9="59" CH10="11" CH11="43" CH12="27" CH13="59"
+                            CH14="11" CH15="43" CH16="27" CH17="59" CH18="11" CH19="43" CH20="27"
+                            CH21="59" CH22="11" CH23="43" CH24="27" CH25="59" CH26="11" CH27="43"
+                            CH28="27" CH29="59" CH30="11" CH31="43" CH32="27" CH33="59" CH34="11"
+                            CH35="43" CH36="27" CH37="59" CH38="11" CH39="43" CH40="27" CH41="59"
+                            CH42="11" CH43="43" CH44="27" CH45="59" CH46="11" CH47="43" CH48="27"
+                            CH49="59" CH50="11" CH51="43" CH52="27" CH53="59" CH54="11" CH55="43"
+                            CH56="27" CH57="59" CH58="11" CH59="43" CH60="27" CH61="59" CH62="11"
+                            CH63="43" CH64="27" CH65="59" CH66="11" CH67="43" CH68="27" CH69="59"
+                            CH70="11" CH71="43" CH72="27" CH73="59" CH74="11" CH75="43" CH76="27"
+                            CH77="59" CH78="11" CH79="43" CH80="27" CH81="59" CH82="11" CH83="43"
+                            CH84="27" CH85="59" CH86="11" CH87="43" CH88="27" CH89="59" CH90="11"
+                            CH91="43" CH92="27" CH93="59" CH94="11" CH95="43" CH96="27" CH97="59"
+                            CH98="11" CH99="43" CH100="27" CH101="59" CH102="11" CH103="43"
+                            CH104="27" CH105="59" CH106="11" CH107="43" CH108="27" CH109="59"
+                            CH110="11" CH111="43" CH112="27" CH113="59" CH114="11" CH115="43"
+                            CH116="27" CH117="59" CH118="11" CH119="43" CH120="27" CH121="59"
+                            CH122="11" CH123="43" CH124="27" CH125="59" CH126="11" CH127="43"
+                            CH128="27" CH129="59" CH130="11" CH131="43" CH132="27" CH133="59"
+                            CH134="11" CH135="43" CH136="27" CH137="59" CH138="11" CH139="43"
+                            CH140="27" CH141="59" CH142="11" CH143="43" CH144="27" CH145="59"
+                            CH146="11" CH147="43" CH148="27" CH149="59" CH150="11" CH151="43"
+                            CH152="27" CH153="59" CH154="11" CH155="43" CH156="27" CH157="59"
+                            CH158="11" CH159="43" CH160="27" CH161="59" CH162="11" CH163="43"
+                            CH164="27" CH165="59" CH166="11" CH167="43" CH168="27" CH169="59"
+                            CH170="11" CH171="43" CH172="27" CH173="59" CH174="11" CH175="43"
+                            CH176="27" CH177="59" CH178="11" CH179="43" CH180="27" CH181="59"
+                            CH182="11" CH183="43" CH184="27" CH185="59" CH186="11" CH187="43"
+                            CH188="27" CH189="59" CH190="11" CH191="43" CH192="27" CH193="59"
+                            CH194="11" CH195="43" CH196="27" CH197="59" CH198="11" CH199="43"
+                            CH200="27" CH201="59" CH202="11" CH203="43" CH204="27" CH205="59"
+                            CH206="11" CH207="43" CH208="27" CH209="59" CH210="11" CH211="43"
+                            CH212="27" CH213="59" CH214="11" CH215="43" CH216="27" CH217="59"
+                            CH218="11" CH219="43" CH220="27" CH221="59" CH222="11" CH223="43"
+                            CH224="27" CH225="59" CH226="11" CH227="43" CH228="27" CH229="59"
+                            CH230="11" CH231="43" CH232="27" CH233="59" CH234="11" CH235="43"
+                            CH236="27" CH237="59" CH238="11" CH239="43" CH240="27" CH241="59"
+                            CH242="11" CH243="43" CH244="27" CH245="59" CH246="11" CH247="43"
+                            CH248="27" CH249="59" CH250="11" CH251="43" CH252="27" CH253="59"
+                            CH254="11" CH255="43" CH256="27" CH257="59" CH258="11" CH259="43"
+                            CH260="27" CH261="59" CH262="11" CH263="43" CH264="27" CH265="59"
+                            CH266="11" CH267="43" CH268="27" CH269="59" CH270="11" CH271="43"
+                            CH272="27" CH273="59" CH274="11" CH275="43" CH276="27" CH277="59"
+                            CH278="11" CH279="43" CH280="27" CH281="59" CH282="11" CH283="43"
+                            CH284="27" CH285="59" CH286="11" CH287="43" CH288="27" CH289="59"
+                            CH290="11" CH291="43" CH292="27" CH293="59" CH294="11" CH295="43"
+                            CH296="27" CH297="59" CH298="11" CH299="43" CH300="27" CH301="59"
+                            CH302="11" CH303="43" CH304="27" CH305="59" CH306="11" CH307="43"
+                            CH308="27" CH309="59" CH310="11" CH311="43" CH312="27" CH313="59"
+                            CH314="11" CH315="43" CH316="27" CH317="59" CH318="11" CH319="43"
+                            CH320="27" CH321="59" CH322="11" CH323="43" CH324="27" CH325="59"
+                            CH326="11" CH327="43" CH328="27" CH329="59" CH330="11" CH331="43"
+                            CH332="27" CH333="59" CH334="11" CH335="43" CH336="27" CH337="59"
+                            CH338="11" CH339="43" CH340="27" CH341="59" CH342="11" CH343="43"
+                            CH344="27" CH345="59" CH346="11" CH347="43" CH348="27" CH349="59"
+                            CH350="11" CH351="43" CH352="27" CH353="59" CH354="11" CH355="43"
+                            CH356="27" CH357="59" CH358="11" CH359="43" CH360="27" CH361="59"
+                            CH362="11" CH363="43" CH364="27" CH365="59" CH366="11" CH367="43"
+                            CH368="27" CH369="59" CH370="11" CH371="43" CH372="27" CH373="59"
+                            CH374="11" CH375="43" CH376="27" CH377="59" CH378="11" CH379="43"
+                            CH380="27" CH381="59" CH382="11" CH383="43"/>
+            <ELECTRODE_YPOS CH0="0" CH1="0" CH2="20" CH3="20" CH4="40" CH5="40" CH6="60"
+                            CH7="60" CH8="80" CH9="80" CH10="100" CH11="100" CH12="120" CH13="120"
+                            CH14="140" CH15="140" CH16="160" CH17="160" CH18="180" CH19="180"
+                            CH20="200" CH21="200" CH22="220" CH23="220" CH24="240" CH25="240"
+                            CH26="260" CH27="260" CH28="280" CH29="280" CH30="300" CH31="300"
+                            CH32="320" CH33="320" CH34="340" CH35="340" CH36="360" CH37="360"
+                            CH38="380" CH39="380" CH40="400" CH41="400" CH42="420" CH43="420"
+                            CH44="440" CH45="440" CH46="460" CH47="460" CH48="480" CH49="480"
+                            CH50="500" CH51="500" CH52="520" CH53="520" CH54="540" CH55="540"
+                            CH56="560" CH57="560" CH58="580" CH59="580" CH60="600" CH61="600"
+                            CH62="620" CH63="620" CH64="640" CH65="640" CH66="660" CH67="660"
+                            CH68="680" CH69="680" CH70="700" CH71="700" CH72="720" CH73="720"
+                            CH74="740" CH75="740" CH76="760" CH77="760" CH78="780" CH79="780"
+                            CH80="800" CH81="800" CH82="820" CH83="820" CH84="840" CH85="840"
+                            CH86="860" CH87="860" CH88="880" CH89="880" CH90="900" CH91="900"
+                            CH92="920" CH93="920" CH94="940" CH95="940" CH96="960" CH97="960"
+                            CH98="980" CH99="980" CH100="1000" CH101="1000" CH102="1020"
+                            CH103="1020" CH104="1040" CH105="1040" CH106="1060" CH107="1060"
+                            CH108="1080" CH109="1080" CH110="1100" CH111="1100" CH112="1120"
+                            CH113="1120" CH114="1140" CH115="1140" CH116="1160" CH117="1160"
+                            CH118="1180" CH119="1180" CH120="1200" CH121="1200" CH122="1220"
+                            CH123="1220" CH124="1240" CH125="1240" CH126="1260" CH127="1260"
+                            CH128="1280" CH129="1280" CH130="1300" CH131="1300" CH132="1320"
+                            CH133="1320" CH134="1340" CH135="1340" CH136="1360" CH137="1360"
+                            CH138="1380" CH139="1380" CH140="1400" CH141="1400" CH142="1420"
+                            CH143="1420" CH144="1440" CH145="1440" CH146="1460" CH147="1460"
+                            CH148="1480" CH149="1480" CH150="1500" CH151="1500" CH152="1520"
+                            CH153="1520" CH154="1540" CH155="1540" CH156="1560" CH157="1560"
+                            CH158="1580" CH159="1580" CH160="1600" CH161="1600" CH162="1620"
+                            CH163="1620" CH164="1640" CH165="1640" CH166="1660" CH167="1660"
+                            CH168="1680" CH169="1680" CH170="1700" CH171="1700" CH172="1720"
+                            CH173="1720" CH174="1740" CH175="1740" CH176="1760" CH177="1760"
+                            CH178="1780" CH179="1780" CH180="1800" CH181="1800" CH182="1820"
+                            CH183="1820" CH184="1840" CH185="1840" CH186="1860" CH187="1860"
+                            CH188="1880" CH189="1880" CH190="1900" CH191="1900" CH192="1920"
+                            CH193="1920" CH194="1940" CH195="1940" CH196="1960" CH197="1960"
+                            CH198="1980" CH199="1980" CH200="2000" CH201="2000" CH202="2020"
+                            CH203="2020" CH204="2040" CH205="2040" CH206="2060" CH207="2060"
+                            CH208="2080" CH209="2080" CH210="2100" CH211="2100" CH212="2120"
+                            CH213="2120" CH214="2140" CH215="2140" CH216="2160" CH217="2160"
+                            CH218="2180" CH219="2180" CH220="2200" CH221="2200" CH222="2220"
+                            CH223="2220" CH224="2240" CH225="2240" CH226="2260" CH227="2260"
+                            CH228="2280" CH229="2280" CH230="2300" CH231="2300" CH232="2320"
+                            CH233="2320" CH234="2340" CH235="2340" CH236="2360" CH237="2360"
+                            CH238="2380" CH239="2380" CH240="2400" CH241="2400" CH242="2420"
+                            CH243="2420" CH244="2440" CH245="2440" CH246="2460" CH247="2460"
+                            CH248="2480" CH249="2480" CH250="2500" CH251="2500" CH252="2520"
+                            CH253="2520" CH254="2540" CH255="2540" CH256="2560" CH257="2560"
+                            CH258="2580" CH259="2580" CH260="2600" CH261="2600" CH262="2620"
+                            CH263="2620" CH264="2640" CH265="2640" CH266="2660" CH267="2660"
+                            CH268="2680" CH269="2680" CH270="2700" CH271="2700" CH272="2720"
+                            CH273="2720" CH274="2740" CH275="2740" CH276="2760" CH277="2760"
+                            CH278="2780" CH279="2780" CH280="2800" CH281="2800" CH282="2820"
+                            CH283="2820" CH284="2840" CH285="2840" CH286="2860" CH287="2860"
+                            CH288="2880" CH289="2880" CH290="2900" CH291="2900" CH292="2920"
+                            CH293="2920" CH294="2940" CH295="2940" CH296="2960" CH297="2960"
+                            CH298="2980" CH299="2980" CH300="3000" CH301="3000" CH302="3020"
+                            CH303="3020" CH304="3040" CH305="3040" CH306="3060" CH307="3060"
+                            CH308="3080" CH309="3080" CH310="3100" CH311="3100" CH312="3120"
+                            CH313="3120" CH314="3140" CH315="3140" CH316="3160" CH317="3160"
+                            CH318="3180" CH319="3180" CH320="3200" CH321="3200" CH322="3220"
+                            CH323="3220" CH324="3240" CH325="3240" CH326="3260" CH327="3260"
+                            CH328="3280" CH329="3280" CH330="3300" CH331="3300" CH332="3320"
+                            CH333="3320" CH334="3340" CH335="3340" CH336="3360" CH337="3360"
+                            CH338="3380" CH339="3380" CH340="3400" CH341="3400" CH342="3420"
+                            CH343="3420" CH344="3440" CH345="3440" CH346="3460" CH347="3460"
+                            CH348="3480" CH349="3480" CH350="3500" CH351="3500" CH352="3520"
+                            CH353="3520" CH354="3540" CH355="3540" CH356="3560" CH357="3560"
+                            CH358="3580" CH359="3580" CH360="3600" CH361="3600" CH362="3620"
+                            CH363="3620" CH364="3640" CH365="3640" CH366="3660" CH367="3660"
+                            CH368="3680" CH369="3680" CH370="3700" CH371="3700" CH372="3720"
+                            CH373="3720" CH374="3740" CH375="3740" CH376="3760" CH377="3760"
+                            CH378="3780" CH379="3780" CH380="3800" CH381="3800" CH382="3820"
+                            CH383="3820"/>
+            <ELECTRODE_INDEX CH0="0" CH1="1" CH2="2" CH3="3" CH4="4" CH5="5" CH6="6" CH7="7"
+                             CH8="8" CH9="9" CH10="10" CH11="11" CH12="12" CH13="13" CH14="14"
+                             CH15="15" CH16="16" CH17="17" CH18="18" CH19="19" CH20="20" CH21="21"
+                             CH22="22" CH23="23" CH24="24" CH25="25" CH26="26" CH27="27" CH28="28"
+                             CH29="29" CH30="30" CH31="31" CH32="32" CH33="33" CH34="34" CH35="35"
+                             CH36="36" CH37="37" CH38="38" CH39="39" CH40="40" CH41="41" CH42="42"
+                             CH43="43" CH44="44" CH45="45" CH46="46" CH47="47" CH48="48" CH49="49"
+                             CH50="50" CH51="51" CH52="52" CH53="53" CH54="54" CH55="55" CH56="56"
+                             CH57="57" CH58="58" CH59="59" CH60="60" CH61="61" CH62="62" CH63="63"
+                             CH64="64" CH65="65" CH66="66" CH67="67" CH68="68" CH69="69" CH70="70"
+                             CH71="71" CH72="72" CH73="73" CH74="74" CH75="75" CH76="76" CH77="77"
+                             CH78="78" CH79="79" CH80="80" CH81="81" CH82="82" CH83="83" CH84="84"
+                             CH85="85" CH86="86" CH87="87" CH88="88" CH89="89" CH90="90" CH91="91"
+                             CH92="92" CH93="93" CH94="94" CH95="95" CH96="96" CH97="97" CH98="98"
+                             CH99="99" CH100="100" CH101="101" CH102="102" CH103="103" CH104="104"
+                             CH105="105" CH106="106" CH107="107" CH108="108" CH109="109" CH110="110"
+                             CH111="111" CH112="112" CH113="113" CH114="114" CH115="115" CH116="116"
+                             CH117="117" CH118="118" CH119="119" CH120="120" CH121="121" CH122="122"
+                             CH123="123" CH124="124" CH125="125" CH126="126" CH127="127" CH128="128"
+                             CH129="129" CH130="130" CH131="131" CH132="132" CH133="133" CH134="134"
+                             CH135="135" CH136="136" CH137="137" CH138="138" CH139="139" CH140="140"
+                             CH141="141" CH142="142" CH143="143" CH144="144" CH145="145" CH146="146"
+                             CH147="147" CH148="148" CH149="149" CH150="150" CH151="151" CH152="152"
+                             CH153="153" CH154="154" CH155="155" CH156="156" CH157="157" CH158="158"
+                             CH159="159" CH160="160" CH161="161" CH162="162" CH163="163" CH164="164"
+                             CH165="165" CH166="166" CH167="167" CH168="168" CH169="169" CH170="170"
+                             CH171="171" CH172="172" CH173="173" CH174="174" CH175="175" CH176="176"
+                             CH177="177" CH178="178" CH179="179" CH180="180" CH181="181" CH182="182"
+                             CH183="183" CH184="184" CH185="185" CH186="186" CH187="187" CH188="188"
+                             CH189="189" CH190="190" CH191="191" CH192="192" CH193="193" CH194="194"
+                             CH195="195" CH196="196" CH197="197" CH198="198" CH199="199" CH200="200"
+                             CH201="201" CH202="202" CH203="203" CH204="204" CH205="205" CH206="206"
+                             CH207="207" CH208="208" CH209="209" CH210="210" CH211="211" CH212="212"
+                             CH213="213" CH214="214" CH215="215" CH216="216" CH217="217" CH218="218"
+                             CH219="219" CH220="220" CH221="221" CH222="222" CH223="223" CH224="224"
+                             CH225="225" CH226="226" CH227="227" CH228="228" CH229="229" CH230="230"
+                             CH231="231" CH232="232" CH233="233" CH234="234" CH235="235" CH236="236"
+                             CH237="237" CH238="238" CH239="239" CH240="240" CH241="241" CH242="242"
+                             CH243="243" CH244="244" CH245="245" CH246="246" CH247="247" CH248="248"
+                             CH249="249" CH250="250" CH251="251" CH252="252" CH253="253" CH254="254"
+                             CH255="255" CH256="256" CH257="257" CH258="258" CH259="259" CH260="260"
+                             CH261="261" CH262="262" CH263="263" CH264="264" CH265="265" CH266="266"
+                             CH267="267" CH268="268" CH269="269" CH270="270" CH271="271" CH272="272"
+                             CH273="273" CH274="274" CH275="275" CH276="276" CH277="277" CH278="278"
+                             CH279="279" CH280="280" CH281="281" CH282="282" CH283="283" CH284="284"
+                             CH285="285" CH286="286" CH287="287" CH288="288" CH289="289" CH290="290"
+                             CH291="291" CH292="292" CH293="293" CH294="294" CH295="295" CH296="296"
+                             CH297="297" CH298="298" CH299="299" CH300="300" CH301="301" CH302="302"
+                             CH303="303" CH304="304" CH305="305" CH306="306" CH307="307" CH308="308"
+                             CH309="309" CH310="310" CH311="311" CH312="312" CH313="313" CH314="314"
+                             CH315="315" CH316="316" CH317="317" CH318="318" CH319="319" CH320="320"
+                             CH321="321" CH322="322" CH323="323" CH324="324" CH325="325" CH326="326"
+                             CH327="327" CH328="328" CH329="329" CH330="330" CH331="331" CH332="332"
+                             CH333="333" CH334="334" CH335="335" CH336="336" CH337="337" CH338="338"
+                             CH339="339" CH340="340" CH341="341" CH342="342" CH343="343" CH344="344"
+                             CH345="345" CH346="346" CH347="347" CH348="348" CH349="349" CH350="350"
+                             CH351="351" CH352="352" CH353="353" CH354="354" CH355="355" CH356="356"
+                             CH357="357" CH358="358" CH359="359" CH360="360" CH361="361" CH362="362"
+                             CH363="363" CH364="364" CH365="365" CH366="366" CH367="367" CH368="368"
+                             CH369="369" CH370="370" CH371="371" CH372="372" CH373="373" CH374="374"
+                             CH375="375" CH376="376" CH377="377" CH378="378" CH379="379" CH380="380"
+                             CH381="381" CH382="382" CH383="383"/>
+          </NP_PROBE>
+          <SURVEY_SETTINGS seconds_per_config="2.0" record_during_survey="0" bandpass_filter_enabled="1"
+                           car_enabled="1" max_amplitude="500.0">
+            <SURVEY_PROBE name="ProbeA" type="Neuropixels 1.0" type_id="2" selected="1"
+                          banks="All" shanks="All"/>
+          </SURVEY_SETTINGS>
+        </CUSTOM_PARAMETERS>
+      </EDITOR>
+    </PROCESSOR>
+    <PROCESSOR name="Record Node" insertionPoint="1" pluginName="Record Node"
+               type="0" index="3" libraryName="" libraryVersion="" processorType="8"
+               nodeId="101">
+      <PROCESSOR_PARAMETERS directory="None" engine="0" events="1" spikes="1" main_sync="0"/>
+      <STREAM name="ProbeA-AP" description="Neuropixels AP band data stream"
+              sample_rate="30000.0" channel_count="384" device_name="Neuropixels 1.0">
+        <PARAMETERS channels="" sync_line="0"/>
+      </STREAM>
+      <STREAM name="ProbeA-LFP" description="Neuropixels LFP band data stream"
+              sample_rate="2500.0" channel_count="384" device_name="Neuropixels 1.0">
+        <PARAMETERS channels="" sync_line="0"/>
+      </STREAM>
+      <CUSTOM_PARAMETERS fifoMonitorsVisible="1">
+        <SYNC_STATUS streamKey="100|ProbeA-AP" status="OFF"/>
+        <SYNC_STATUS streamKey="100|ProbeA-LFP" status="OFF"/>
+      </CUSTOM_PARAMETERS>
+      <EDITOR isCollapsed="0" isDrawerOpen="0" displayName="Record Node" activeStream="0"/>
+    </PROCESSOR>
+    <PROCESSOR name="LFP Viewer" insertionPoint="1" pluginName="LFP Viewer"
+               type="1" index="4" libraryName="LFP viewer" libraryVersion="1.1.0"
+               processorType="3" nodeId="102">
+      <PROCESSOR_PARAMETERS/>
+      <STREAM name="ProbeA-AP" description="Neuropixels AP band data stream"
+              sample_rate="30000.0" channel_count="384" device_name="Neuropixels 1.0">
+        <PARAMETERS/>
+      </STREAM>
+      <STREAM name="ProbeA-LFP" description="Neuropixels LFP band data stream"
+              sample_rate="2500.0" channel_count="384" device_name="Neuropixels 1.0">
+        <PARAMETERS/>
+      </STREAM>
+      <CUSTOM_PARAMETERS/>
+      <EDITOR isCollapsed="0" isDrawerOpen="0" displayName="LFP Viewer" activeStream="0"
+              Type="LfpDisplayEditor" tabText="LFP">
+        <TAB Active="1"/>
+        <WINDOW Active="0"/>
+        <VALUES SelectedLayout="1"/>
+        <VISUALIZER_PARAMETERS/>
+        <CUSTOM_PARAMETERS>
+          <LFPDISPLAY0 stream_key="100|ProbeA-AP" Range="250,2000,10.0" Timebase="2.0"
+                       Spread="40" colourScheme="1" colourGrouping="1" spikeRaster="OFF"
+                       clipWarning="1" satWarning="1" reverseOrder="0" sortByDepth="0"
+                       channelSkip="1" channelLabelMode="0" subtractOffset="0" isInverted="0"
+                       highPassEnabled="0" carEnabled="0" triggerSource="1" trialAvg="0"
+                       singleChannelView="-1" EventButtonState="255" ChannelDisplayState="111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+                       selectedChannelType="0" ScrollX="0" ScrollY="0"/>
+          <LFPDISPLAY1 stream_key="100|ProbeA-AP" Range="250,2000,10.0" Timebase="2.0"
+                       Spread="40" colourScheme="1" colourGrouping="1" spikeRaster="OFF"
+                       clipWarning="1" satWarning="1" reverseOrder="0" sortByDepth="0"
+                       channelSkip="1" channelLabelMode="0" subtractOffset="0" isInverted="0"
+                       highPassEnabled="0" carEnabled="0" triggerSource="1" trialAvg="0"
+                       singleChannelView="-1" EventButtonState="255" ChannelDisplayState="111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+                       selectedChannelType="0" ScrollX="0" ScrollY="0"/>
+          <LFPDISPLAY2 stream_key="100|ProbeA-AP" Range="250,2000,10.0" Timebase="2.0"
+                       Spread="40" colourScheme="1" colourGrouping="1" spikeRaster="OFF"
+                       clipWarning="1" satWarning="1" reverseOrder="0" sortByDepth="0"
+                       channelSkip="1" channelLabelMode="0" subtractOffset="0" isInverted="0"
+                       highPassEnabled="0" carEnabled="0" triggerSource="1" trialAvg="0"
+                       singleChannelView="-1" EventButtonState="255" ChannelDisplayState="111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+                       selectedChannelType="0" ScrollX="0" ScrollY="0"/>
+          <CANVAS doubleVerticalSplitRatio="0.5" doubleHorizontalSplitRatio="0.5"
+                  tripleHorizontalSplitRatio="0.33,0.66" tripleVerticalSplitRatio="0.33,0.66"
+                  showAllOptions="0"/>
+        </CUSTOM_PARAMETERS>
+      </EDITOR>
+    </PROCESSOR>
+    <PROCESSOR name="Bandpass Filter" insertionPoint="1" pluginName="Bandpass Filter"
+               type="1" index="1" libraryName="Bandpass Filter" libraryVersion="1.1.0"
+               processorType="1" nodeId="103">
+      <PROCESSOR_PARAMETERS threads="1"/>
+      <STREAM name="ProbeA-AP" description="Neuropixels AP band data stream"
+              sample_rate="30000.0" channel_count="384" device_name="Neuropixels 1.0">
+        <PARAMETERS enable_stream="1" low_cut="100.0" high_cut="5000.0" channels=""/>
+      </STREAM>
+      <STREAM name="ProbeA-LFP" description="Neuropixels LFP band data stream"
+              sample_rate="2500.0" channel_count="384" device_name="Neuropixels 1.0">
+        <PARAMETERS enable_stream="1" low_cut="100.0" high_cut="5000.0" channels=""/>
+      </STREAM>
+      <CUSTOM_PARAMETERS/>
+      <EDITOR isCollapsed="0" isDrawerOpen="0" displayName="Bandpass Filter"
+              activeStream="0"/>
+    </PROCESSOR>
+    <PROCESSOR name="Neuropixels CAR" insertionPoint="1" pluginName="Neuropixels CAR"
+               type="1" index="9" libraryName="Neuropixels CAR" libraryVersion="1.0.0"
+               processorType="1" nodeId="104">
+      <PROCESSOR_PARAMETERS/>
+      <STREAM name="ProbeA-AP" description="Neuropixels AP band data stream"
+              sample_rate="30000.0" channel_count="384" device_name="Neuropixels 1.0">
+        <PARAMETERS enable_stream="1" Channels=""/>
+      </STREAM>
+      <STREAM name="ProbeA-LFP" description="Neuropixels LFP band data stream"
+              sample_rate="2500.0" channel_count="384" device_name="Neuropixels 1.0">
+        <PARAMETERS enable_stream="1" Channels=""/>
+      </STREAM>
+      <CUSTOM_PARAMETERS/>
+      <EDITOR isCollapsed="0" isDrawerOpen="0" displayName="Neuropixels CAR"
+              activeStream="0"/>
+    </PROCESSOR>
+    <PROCESSOR name="Spike Detector" insertionPoint="1" pluginName="Spike Detector"
+               type="1" index="7" libraryName="Spike Detector" libraryVersion="1.1.0"
+               processorType="1" nodeId="106">
+      <PROCESSOR_PARAMETERS/>
+      <STREAM name="ProbeA-AP" description="Neuropixels AP band data stream"
+              sample_rate="30000.0" channel_count="384" device_name="Neuropixels 1.0">
+        <PARAMETERS enable_stream="1"/>
+      </STREAM>
+      <STREAM name="ProbeA-LFP" description="Neuropixels LFP band data stream"
+              sample_rate="2500.0" channel_count="384" device_name="Neuropixels 1.0">
+        <PARAMETERS enable_stream="1"/>
+      </STREAM>
+      <CUSTOM_PARAMETERS>
+        <SPIKE_CHANNEL name="Electrode 1" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="1" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 2" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="2" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 3" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="3" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 4" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="4" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 5" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="5" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 6" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="6" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 7" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="7" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 8" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="8" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 9" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="9" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 10" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="10" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 11" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="11" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 12" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="12" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 13" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="13" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 14" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="14" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 15" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="15" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 16" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="16" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 17" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="17" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 18" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="18" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 19" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="19" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 20" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="20" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 21" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="21" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 22" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="22" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 23" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="23" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 24" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="24" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 25" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="25" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 26" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="26" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 27" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="27" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 28" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="28" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 29" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="29" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 30" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="30" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 31" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="31" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 32" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="32" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 33" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="33" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 34" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="34" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 35" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="35" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 36" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="36" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 37" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="37" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 38" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="38" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 39" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="39" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 40" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="40" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 41" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="41" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 42" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="42" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 43" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="43" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 44" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="44" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 45" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="45" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 46" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="46" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 47" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="47" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 48" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="48" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 49" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="49" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 50" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="50" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 51" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="51" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 52" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="52" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 53" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="53" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 54" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="54" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 55" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="55" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 56" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="56" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 57" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="57" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 58" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="58" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 59" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="59" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 60" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="60" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 61" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="61" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 62" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="62" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 63" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="63" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 64" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="64" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 65" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="65" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 66" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="66" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 67" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="67" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 68" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="68" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 69" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="69" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 70" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="70" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 71" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="71" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 72" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="72" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 73" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="73" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 74" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="74" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 75" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="75" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 76" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="76" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 77" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="77" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 78" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="78" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 79" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="79" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 80" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="80" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 81" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="81" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 82" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="82" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 83" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="83" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 84" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="84" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 85" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="85" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 86" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="86" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 87" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="87" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 88" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="88" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 89" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="89" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 90" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="90" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 91" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="91" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 92" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="92" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 93" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="93" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 94" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="94" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 95" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="95" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 96" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="96" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 97" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="97" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 98" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="98" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 99" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="99" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 100" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="100" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 101" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="101" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 102" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="102" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 103" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="103" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 104" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="104" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 105" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="105" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 106" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="106" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 107" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="107" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 108" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="108" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 109" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="109" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 110" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="110" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 111" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="111" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 112" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="112" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 113" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="113" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 114" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="114" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 115" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="115" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 116" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="116" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 117" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="117" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 118" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="118" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 119" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="119" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 120" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="120" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 121" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="121" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 122" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="122" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 123" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="123" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 124" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="124" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 125" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="125" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 126" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="126" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 127" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="127" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 128" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="128" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 129" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="129" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 130" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="130" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 131" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="131" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 132" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="132" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 133" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="133" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 134" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="134" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 135" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="135" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 136" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="136" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 137" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="137" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 138" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="138" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 139" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="139" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 140" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="140" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 141" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="141" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 142" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="142" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 143" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="143" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 144" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="144" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 145" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="145" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 146" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="146" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 147" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="147" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 148" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="148" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 149" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="149" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 150" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="150" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 151" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="151" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 152" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="152" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 153" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="153" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 154" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="154" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 155" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="155" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 156" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="156" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 157" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="157" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 158" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="158" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 159" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="159" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 160" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="160" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 161" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="161" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 162" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="162" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 163" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="163" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 164" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="164" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 165" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="165" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 166" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="166" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 167" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="167" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 168" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="168" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 169" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="169" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 170" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="170" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 171" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="171" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 172" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="172" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 173" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="173" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 174" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="174" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 175" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="175" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 176" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="176" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 177" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="177" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 178" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="178" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 179" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="179" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 180" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="180" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 181" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="181" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 182" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="182" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 183" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="183" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 184" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="184" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 185" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="185" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 186" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="186" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 187" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="187" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 188" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="188" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 189" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="189" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 190" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="190" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 191" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="191" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 192" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="192" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 193" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="193" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 194" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="194" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 195" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="195" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 196" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="196" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 197" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="197" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 198" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="198" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 199" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="199" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 200" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="200" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 201" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="201" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 202" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="202" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 203" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="203" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 204" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="204" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 205" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="205" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 206" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="206" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 207" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="207" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 208" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="208" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 209" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="209" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 210" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="210" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 211" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="211" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 212" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="212" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 213" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="213" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 214" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="214" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 215" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="215" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 216" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="216" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 217" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="217" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 218" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="218" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 219" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="219" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 220" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="220" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 221" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="221" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 222" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="222" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 223" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="223" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 224" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="224" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 225" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="225" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 226" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="226" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 227" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="227" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 228" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="228" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 229" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="229" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 230" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="230" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 231" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="231" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 232" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="232" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 233" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="233" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 234" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="234" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 235" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="235" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 236" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="236" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 237" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="237" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 238" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="238" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 239" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="239" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 240" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="240" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 241" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="241" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 242" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="242" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 243" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="243" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 244" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="244" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 245" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="245" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 246" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="246" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 247" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="247" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 248" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="248" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 249" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="249" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 250" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="250" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 251" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="251" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 252" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="252" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 253" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="253" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 254" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="254" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 255" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="255" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 256" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="256" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 257" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="257" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 258" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="258" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 259" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="259" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 260" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="260" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 261" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="261" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 262" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="262" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 263" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="263" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 264" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="264" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 265" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="265" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 266" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="266" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 267" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="267" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 268" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="268" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 269" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="269" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 270" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="270" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 271" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="271" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 272" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="272" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 273" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="273" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 274" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="274" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 275" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="275" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 276" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="276" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 277" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="277" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 278" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="278" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 279" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="279" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 280" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="280" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 281" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="281" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 282" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="282" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 283" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="283" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 284" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="284" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 285" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="285" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 286" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="286" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 287" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="287" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 288" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="288" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 289" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="289" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 290" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="290" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 291" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="291" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 292" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="292" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 293" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="293" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 294" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="294" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 295" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="295" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 296" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="296" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 297" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="297" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 298" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="298" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 299" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="299" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 300" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="300" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 301" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="301" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 302" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="302" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 303" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="303" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 304" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="304" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 305" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="305" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 306" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="306" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 307" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="307" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 308" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="308" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 309" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="309" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 310" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="310" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 311" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="311" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 312" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="312" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 313" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="313" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 314" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="314" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 315" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="315" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 316" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="316" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 317" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="317" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 318" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="318" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 319" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="319" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 320" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="320" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 321" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="321" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 322" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="322" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 323" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="323" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 324" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="324" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 325" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="325" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 326" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="326" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 327" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="327" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 328" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="328" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 329" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="329" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 330" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="330" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 331" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="331" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 332" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="332" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 333" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="333" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 334" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="334" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 335" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="335" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 336" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="336" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 337" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="337" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 338" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="338" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 339" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="339" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 340" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="340" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 341" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="341" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 342" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="342" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 343" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="343" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 344" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="344" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 345" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="345" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 346" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="346" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 347" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="347" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 348" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="348" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 349" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="349" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 350" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="350" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 351" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="351" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 352" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="352" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 353" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="353" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 354" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="354" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 355" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="355" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 356" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="356" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 357" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="357" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 358" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="358" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 359" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="359" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 360" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="360" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 361" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="361" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 362" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="362" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 363" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="363" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 364" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="364" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 365" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="365" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 366" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="366" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 367" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="367" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 368" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="368" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 369" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="369" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 370" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="370" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 371" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="371" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 372" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="372" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 373" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="373" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 374" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="374" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 375" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="375" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 376" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="376" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 377" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="377" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 378" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="378" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 379" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="379" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 380" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="380" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 381" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="381" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 382" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="382" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 383" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="383" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+        <SPIKE_CHANNEL name="Electrode 384" description="Electrode from Spike Detector 106"
+                       num_channels="1" sample_rate="30000.0" stream_name="ProbeA-AP"
+                       stream_source="100" local_channels="384" thrshlder_type="0" abs_threshold1="-50.0"
+                       std_threshold1="4.0" dyn_threshold1="4.0" waveform_type="0"/>
+      </CUSTOM_PARAMETERS>
+      <EDITOR isCollapsed="0" isDrawerOpen="0" displayName="Spike Detector"
+              activeStream="0"/>
+    </PROCESSOR>
+    <PROCESSOR name="ZMQ Interface" insertionPoint="1" pluginName="ZMQ Interface"
+               type="1" index="11" libraryName="ZMQ Interface" libraryVersion="1.0.0"
+               processorType="3" nodeId="107">
+      <PROCESSOR_PARAMETERS stream="0" data_port="5556"/>
+      <STREAM name="ProbeA-AP" description="Neuropixels AP band data stream"
+              sample_rate="30000.0" channel_count="384" device_name="Neuropixels 1.0">
+        <PARAMETERS channels=""/>
+      </STREAM>
+      <STREAM name="ProbeA-LFP" description="Neuropixels LFP band data stream"
+              sample_rate="2500.0" channel_count="384" device_name="Neuropixels 1.0">
+        <PARAMETERS channels=""/>
+      </STREAM>
+      <CUSTOM_PARAMETERS/>
+      <EDITOR isCollapsed="0" isDrawerOpen="0" displayName="ZMQ Interface"
+              activeStream="0"/>
+    </PROCESSOR>
+    <PROCESSOR name="Probe Viewer" insertionPoint="1" pluginName="Probe Viewer"
+               type="1" index="10" libraryName="Probe Viewer" libraryVersion="1.0.0"
+               processorType="3" nodeId="105">
+      <PROCESSOR_PARAMETERS trigger_line="-1" display_stream="0"/>
+      <STREAM name="ProbeA-AP" description="Neuropixels AP band data stream"
+              sample_rate="30000.0" channel_count="384" device_name="Neuropixels 1.0">
+        <PARAMETERS/>
+      </STREAM>
+      <STREAM name="ProbeA-LFP" description="Neuropixels LFP band data stream"
+              sample_rate="2500.0" channel_count="384" device_name="Neuropixels 1.0">
+        <PARAMETERS/>
+      </STREAM>
+      <CUSTOM_PARAMETERS/>
+      <EDITOR isCollapsed="0" isDrawerOpen="0" displayName="Probe Viewer" activeStream="0"
+              Type="Visualizer" tabText="ProbeViewer">
+        <TAB Active="1"/>
+        <WINDOW Active="0"/>
+        <VISUALIZER_PARAMETERS/>
+        <CUSTOM_PARAMETERS>
+          <CANVAS>
+            <STREAM key="100|ProbeA-AP" zoomLowerBound="394" zoomOffset="0" zoomHeight="50"/>
+            <STREAM key="100|ProbeA-LFP" zoomLowerBound="394" zoomOffset="0" zoomHeight="50"/>
+            <OPTIONS renderMode="1" rmsLow="0.0" rmsHi="100.0" fftLow="-100.0" fftHi="-0.0"
+                     fftFreqBin="1" spikeLow="0.0" spikeHi="10000.0" spikeThreshold="-50.0"
+                     colourScheme="1" showAverageView="0" rollingWindowSize="8.0"
+                     averageWindowPre="0.5" averageWindowPost="0.5"/>
+          </CANVAS>
+        </CUSTOM_PARAMETERS>
+      </EDITOR>
+    </PROCESSOR>
+  </SIGNALCHAIN>
+  <CONTROLPANEL isOpen="0" recordPath="C:\Users\hdmea\Documents\Open Ephys" recordEngine="BINARY"
+                clockMode="0" clockReferenceTime="0" forceNewDirectory="0"/>
+  <AUDIOEDITOR isMuted="0" volume="50.0" noiseGate="0.0"/>
+  <FILENAMECONFIG>
+    <PREPEND state="0" value=""/>
+    <MAIN state="1" value="YYYY-MM-DD_HH-MM-SS"/>
+    <APPEND state="0" value=""/>
+  </FILENAMECONFIG>
+  <EDITORVIEWPORT selectedTab="0" scroll="0"/>
+  <GRAPHVIEWER>
+    <NODE id="100" isProcessorInfoVisible="0">
+      <STREAM key="100|ProbeA-AP" isStreamVisible="0" isParamsVisible="0"/>
+      <STREAM key="100|ProbeA-LFP" isStreamVisible="0" isParamsVisible="0"/>
+    </NODE>
+    <NODE id="101" isProcessorInfoVisible="0">
+      <STREAM key="100|ProbeA-AP" isStreamVisible="0" isParamsVisible="0"/>
+      <STREAM key="100|ProbeA-LFP" isStreamVisible="0" isParamsVisible="0"/>
+    </NODE>
+    <NODE id="102" isProcessorInfoVisible="0">
+      <STREAM key="100|ProbeA-AP" isStreamVisible="0" isParamsVisible="0"/>
+      <STREAM key="100|ProbeA-LFP" isStreamVisible="0" isParamsVisible="0"/>
+    </NODE>
+    <NODE id="103" isProcessorInfoVisible="0">
+      <STREAM key="100|ProbeA-AP" isStreamVisible="0" isParamsVisible="0"/>
+      <STREAM key="100|ProbeA-LFP" isStreamVisible="0" isParamsVisible="0"/>
+    </NODE>
+    <NODE id="104" isProcessorInfoVisible="0">
+      <STREAM key="100|ProbeA-AP" isStreamVisible="0" isParamsVisible="0"/>
+      <STREAM key="100|ProbeA-LFP" isStreamVisible="0" isParamsVisible="0"/>
+    </NODE>
+    <NODE id="105" isProcessorInfoVisible="0">
+      <STREAM key="100|ProbeA-AP" isStreamVisible="0" isParamsVisible="0"/>
+      <STREAM key="100|ProbeA-LFP" isStreamVisible="0" isParamsVisible="0"/>
+    </NODE>
+    <NODE id="106" isProcessorInfoVisible="0">
+      <STREAM key="100|ProbeA-AP" isStreamVisible="0" isParamsVisible="0"/>
+      <STREAM key="100|ProbeA-LFP" isStreamVisible="0" isParamsVisible="0"/>
+    </NODE>
+    <NODE id="107" isProcessorInfoVisible="0">
+      <STREAM key="100|ProbeA-AP" isStreamVisible="0" isParamsVisible="0"/>
+      <STREAM key="100|ProbeA-LFP" isStreamVisible="0" isParamsVisible="0"/>
+    </NODE>
+  </GRAPHVIEWER>
+  <DATAVIEWPORT splitOrientation="horizontal">
+    <TABBEDCOMPONENT index="0" selectedTabNodeId="102">
+      <TAB nodeId="0"/>
+      <TAB nodeId="1"/>
+      <TAB nodeId="2"/>
+      <TAB nodeId="100"/>
+      <TAB nodeId="102"/>
+      <TAB nodeId="105"/>
+    </TABBEDCOMPONENT>
+  </DATAVIEWPORT>
+  <PROCESSORLIST>
+    <COLOUR ID="801" R="50" G="50" B="50"/>
+    <COLOUR ID="804" R="241" G="90" B="41"/>
+    <COLOUR ID="802" R="0" G="174" B="239"/>
+    <COLOUR ID="803" R="0" G="166" B="81"/>
+    <COLOUR ID="805" R="90" G="110" B="110"/>
+    <COLOUR ID="806" R="255" G="0" B="0"/>
+    <COLOUR ID="807" R="0" G="0" B="0"/>
+  </PROCESSORLIST>
+  <UICOMPONENT isProcessorListOpen="1" isEditorViewportOpen="1" consoleOpenInWindow="0"/>
+  <AUDIO sampleRate="48000.0" bufferSize="1024" deviceType="Windows Audio"/>
+  <MESSAGES/>
+</SETTINGS>

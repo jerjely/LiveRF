@@ -1,0 +1,218 @@
+name: Build installers
+
+# Push a tag like v1.2.0 (or run this workflow by hand with a version) to build and publish a release.
+# Run it by hand with the version left empty to only build and test.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, e.g. 1.2.0 (leave empty to only build and test)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      release: ${{ steps.v.outputs.release }}
+    steps:
+      - id: v
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            v="${GITHUB_REF#refs/tags/v}"; rel=true
+          elif [[ -n "$INPUT_VERSION" ]]; then
+            v="${INPUT_VERSION#v}"; rel=true
+          else
+            v="0.0.0-test"; rel=false
+          fi
+          if [[ ! "$v" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?([.-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::'$v' is not a version like 1.2.0"; exit 1
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "release=$rel" >> "$GITHUB_OUTPUT"
+          echo "Version $v, release: $rel"
+
+  desktop:
+    needs: version
+    name: ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: Windows
+            arch: x86_64
+          - os: macos-15
+            label: macOS-AppleSilicon
+            arch: arm64
+          - os: macos-15-intel
+            label: macOS-Intel
+            arch: x86_64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the runner architecture
+        run: |
+          m="$(python -c 'import platform; print(platform.machine().lower())')"
+          echo "machine: $m"
+          case "${{ matrix.arch }}:$m" in
+            x86_64:x86_64|x86_64:amd64|arm64:arm64) ;;
+            *) echo "::error::expected ${{ matrix.arch }}, got $m"; exit 1 ;;
+          esac
+
+      - name: Write the version into the app
+        run: |
+          printf '# Written by the release workflow from the version tag.\n__version__ = "%s"\nAPP_VERSION = "%s"\n' "$VERSION" "$VERSION" > liverf/version.py
+          cat liverf/version.py
+
+      - name: Install Python packages
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Self-test from source
+        run: python live_rf.py --selftest selftest-source.txt || (cat selftest-source.txt; echo '---- crash trace ----'; cat selftest-source.txt.crash.txt; exit 1)
+
+      - name: Build the app with PyInstaller
+        run: pyinstaller install/liverf.spec --noconfirm
+
+      - name: Self-test the built app (Windows)
+        if: runner.os == 'Windows'
+        run: python install/run_selftest.py dist/LiveRF/LiveRF.exe "$VERSION"
+
+      - name: Self-test the built app (macOS)
+        if: runner.os == 'macOS'
+        run: python install/run_selftest.py dist/LiveRF.app "$VERSION"
+
+      - name: Windows installer (Inno Setup)
+        if: runner.os == 'Windows'
+        shell: pwsh          # not Git Bash: it would turn /DMyVersion=... into a file path
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc "/DMyVersion=$env:VERSION" "install\liverf.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem dist
+
+      - name: Install it and self-test the installed app (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $setup = "dist\LiveRF-$env:VERSION-Windows-setup.exe"
+          $dir = "$env:LOCALAPPDATA\Programs\LiveRF"
+          Start-Process -FilePath $setup -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/CURRENTUSER","/DIR=`"$dir`"" -Wait
+          if (-not (Test-Path "$dir\LiveRF.exe")) { throw "not installed to $dir" }
+          if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\LiveRF\LiveRF.lnk")) { throw "no Start menu shortcut" }
+          python install/run_selftest.py "$dir\LiveRF.exe" "$env:VERSION"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: macOS installer (pkg into /Applications)
+        if: runner.os == 'macOS'
+        run: |
+          PKGV="$(echo "$VERSION" | grep -oE '^[0-9]+(\.[0-9]+)*')"
+          rm -rf pkgroot && mkdir pkgroot
+          ditto dist/LiveRF.app pkgroot/LiveRF.app
+          pkgbuild --analyze --root pkgroot component.plist
+          plutil -replace 0.BundleIsRelocatable -bool NO component.plist
+          pkgbuild --root pkgroot --component-plist component.plist \
+            --identifier io.github.jerjely.liverf --version "$PKGV" \
+            --install-location /Applications "dist/LiveRF-$VERSION-${{ matrix.label }}.pkg"
+          ls -l dist
+
+      - name: Install it and self-test the installed app (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          sudo installer -pkg "dist/LiveRF-$VERSION-${{ matrix.label }}.pkg" -target /
+          test -d /Applications/LiveRF.app
+          python install/run_selftest.py /Applications/LiveRF.app "$VERSION"
+
+      - name: Check the file name
+        run: |
+          if [ "${{ runner.os }}" = "Windows" ]; then f="dist/LiveRF-$VERSION-Windows-setup.exe"; else f="dist/LiveRF-$VERSION-${{ matrix.label }}.pkg"; fi
+          test -f "$f" || { echo "::error::missing $f"; ls dist; exit 1; }
+          mkdir -p upload && cp "$f" upload/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.label }}
+          path: upload/*
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selftest-${{ matrix.label }}
+          path: selftest-source.txt*
+          if-no-files-found: ignore
+
+  release:
+    needs: [version, desktop]
+    if: needs.version.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: installer-*
+          path: out
+          merge-multiple: true
+      - name: Check all files are there
+        run: |
+          ls -l out
+          for f in "LiveRF-$VERSION-Windows-setup.exe" "LiveRF-$VERSION-macOS-AppleSilicon.pkg" \
+                   "LiveRF-$VERSION-macOS-Intel.pkg"; do
+            test -f "out/$f" || { echo "::error::missing $f"; exit 1; }
+          done
+      - name: Release notes
+        run: |
+          cat > notes.md <<NOTES
+          ## LiveRF $VERSION
+
+          | File | For |
+          |---|---|
+          | \`LiveRF-$VERSION-Windows-setup.exe\` | Windows 10/11 (the Open Ephys PC) |
+          | \`LiveRF-$VERSION-macOS-AppleSilicon.pkg\` | Mac with an M-series chip (simulator, saved maps) |
+          | \`LiveRF-$VERSION-macOS-Intel.pkg\` | Mac with an Intel chip |
+
+          ### Opening the installers (they are not signed)
+          - **Windows:** if SmartScreen says "Windows protected your PC", click **More info → Run anyway**. It installs for your user only; no admin rights needed.
+          - **Mac:** if macOS says the package can't be opened, go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**, then open the .pkg again.
+
+          LiveRF runs on the Open Ephys PC next to VisRig: add the ZMQ Interface plugin to the Open Ephys signal chain (after the Spike Detector) and set LiveRF's VisRig address in **Setup → Connections**. **Tools → Start simulator** tries everything without a rig.
+          NOTES
+          cat notes.md
+      - name: Publish the release
+        run: |
+          TAG="v$VERSION"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/* --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit "$TAG" --notes-file notes.md --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" out/* --title "LiveRF $VERSION" --notes-file notes.md \
+              --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY"
+          fi
