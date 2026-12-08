@@ -116,7 +116,6 @@ def t_zmq(log):
     oe = FakeOpenEphys(world, 1, port, ttl_line=2)
     oe.start()
     frames = np.zeros((10, 9, 16), np.float32)
-    world.schedule_rfm(0.3, frames, 1600, 900, 6, 60.0, 1)
     q = mp.Queue()
     ev = mp.Event()
     pr = mp.Process(target=receiver_main, args=([{"host": "127.0.0.1", "port": port, "name": "ProbeA"}], q, ev),
@@ -126,11 +125,15 @@ def t_zmq(log):
     n_sp = n_tt = 0
     lines = set()
     hb = False
-    while time.time() - t0 < 6:
+    t_sched = None
+    while time.time() - (t_sched or t0) < (6 if t_sched else 20):
         try:
             m = q.get(timeout=0.2)
         except queue.Empty:
             continue
+        if m[0] == "spikes" and t_sched is None:     # the receiver is listening: now play the TTLs
+            world.schedule_rfm(oe.now() + 0.3, frames, 1600, 900, 6, 60.0, 1)
+            t_sched = time.time()
         if m[0] == "spikes":
             n_sp += len(m[2])
             if np.any((m[3] < 0) | (m[3] >= 384)):
