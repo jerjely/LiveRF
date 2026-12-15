@@ -10,7 +10,13 @@ def main():
     frames = sim_frames_path()
     s = copy.deepcopy(sm.DEFAULTS)
     s.update(oe_host="127.0.0.1", visrig_host="127.0.0.1", frames_path=frames, analysis_s=3.0)
-    sim = subprocess.Popen([sys.executable, "live_rf.py", "--sim", "--runs", "1"] + sys.argv[1:], stdout=subprocess.PIPE,
+    extra = list(sys.argv[1:])
+    if "--analog" in extra:                 # TTL as an analog trace on a fake ADC stream with its own clock
+        extra.remove("--analog")
+        extra += ["--adc-port", "5558", "--no-digital-ttl", "--probe-data"]
+    else:
+        s.update(ttl_mode="digital", delay_ms=0.0)
+    sim = subprocess.Popen([sys.executable, "live_rf.py", "--sim", "--runs", "1"] + extra, stdout=subprocess.PIPE,
                            stderr=subprocess.STDOUT, text=True)
     core = Core(s)
     core.start()
@@ -32,6 +38,7 @@ def main():
     rid, res, st, log = core.snapshot()
     idx = np.nonzero(res["polarity"] > 0)[0]
     print("RF channels:", len(idx), "eye", st.get("eye"))
+    print("adc:", {k: st["adc"].get(k) for k in ("edges", "clock", "delay", "delay_used_ms")} if st.get("adc") else None)
     from liverf.sim import Population
     from liverf.probe import default_layout
     from liverf.stimulus import ScreenGeometry

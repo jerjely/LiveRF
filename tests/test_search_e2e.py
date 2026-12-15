@@ -14,6 +14,7 @@ FAST = {"dims": ["contrast", "direction", "spatial"], "reps": 3, "max_reps": 6, 
 def main():
     frames = sim_frames_path()
     s = copy.deepcopy(sm.DEFAULTS)
+    s.update(ttl_mode="digital", delay_ms=0.0)
     s.update(oe_host="127.0.0.1", visrig_host="127.0.0.1", frames_path=frames, analysis_s=3.0,
              oe_http_port=37498, rec_pre_s=2.0, rec_post_s=2.0)
     s["sources"][0]["probe"] = "np1"

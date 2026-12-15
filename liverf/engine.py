@@ -13,9 +13,10 @@ from the SAME spike counts paired with frames shifted by a fixed part of the sta
 rate and burstiness but lose the receptive field): score = peak z / mean null peak z. Noise channels
 score ~1; a clear receptive field scores 1.5 and up.
 
-Time base: every Open Ephys stream's sample numbers are divided by that stream's sample rate. The
-OneBox clocks its probe and ADC streams together, so the TTL stream and the spike streams share t = 0
-at acquisition start. Check this once on the rig (see README, "First rig day").
+Time base: every Open Ephys stream's sample numbers are divided by that stream's sample rate. Digital
+TTL events must come from a stream on the probe's own clock. A TTL read from an ADC stream (the
+OneBox-ADC stream has its own sample counter and rate) reaches the engine already converted to the
+TTL source's sample numbers: see adc_ttl.ClockLink and the README, "Analog TTL".
 """
 from __future__ import annotations
 
@@ -48,6 +49,7 @@ class Engine:
         self.log = log
         self.null_shifts = tuple(float(f) for f in null_shifts)
         self.flush_frames = 50
+        self.late_s = 2.0               # how late a TTL edge may arrive and still find its spikes
         # eye position (from VisRig's pupil tracking): frames are shifted by the eye rotation so the
         # maps are in eye-centred coordinates; see set_eye_config()
         self.eye_cfg = {"enabled": True, "radius_mm": 1.25, "sign_x": 1, "sign_y": -1, "max_deg": 20.0,
@@ -495,7 +497,7 @@ class Engine:
         if self.pending:
             keep_from = self.pending[0][1] - 0.5
         else:
-            keep_from = self.t_now() - 2.0           # a frame onset can still arrive a little late
+            keep_from = self.t_now() - self.late_s   # a frame onset can still arrive a little late
         if self.keep_from_hook is not None:
             k = self.keep_from_hook()
             if k is not None:

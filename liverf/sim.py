@@ -183,17 +183,21 @@ class World:
         self.ttl_queue = []        # (t, level)
         self.extra = []            # stimulus-search trials: dict(t0, dt, rates (n_units, n_bins))
 
-    def schedule_rfm(self, t0, frames, image_w, image_h, hold, fps, n_repeats, gaze=None):
+    def schedule_rfm(self, t0, frames, image_w, image_h, hold, fps, n_repeats, gaze=None, now_fn=None):
+        """now_fn: the clock; the run then never starts in the past (working out the drives takes a
+        moment, and an analog TTL trace that has already been sent cannot get an edge afterwards)."""
         n = frames.shape[0]
         dur = hold / fps
         k = np.arange(n * n_repeats)
-        onsets = t0 + k * dur
         if gaze is None:
             d_on, d_off = self.pop.drives(frames, image_w, image_h)
             idx = k % n
         else:                                   # one drive per presented frame (the eye moves)
             d_on, d_off = self.pop.drives(frames[k % n], image_w, image_h, gaze)
             idx = k
+        if now_fn is not None:
+            t0 = max(t0, now_fn() + 0.3)
+        onsets = t0 + k * dur
         with self.lock:
             self.sched = {"onsets": onsets, "frame": idx, "d_on": d_on, "d_off": d_off, "dur": dur,
                           "end": onsets[-1] + dur}
@@ -465,7 +469,15 @@ def ground_truth(world, block_target, rf_d=None):
 
 # ---------------------------------------------------------------------- fake Open Ephys
 class FakeOpenEphys(threading.Thread):
-    def __init__(self, world, n_probes, base_port=5556, ttl_line=0, host="127.0.0.1", names="Electrode {n}"):
+    def __init__(self, world, n_probes, base_port=5556, ttl_line=0, host="127.0.0.1", names="Electrode {n}",
+                 adc_port=0, adc_fs=30300.5, adc_ppm=40.0, adc_start_s=0.0, adc_lag_s=0.0, adc_jitter_s=0.0015,
+                 screen_delay_s=0.033, digital_ttl=True, probe_data=False, ttl_channel=0, pd_channel=7,
+                 probe_data_channels=1):
+        """adc_port: also send a OneBox-ADC-like stream (the TTL as a 0.1 / 4.6 V square wave on
+        `ttl_channel`, a flickering photodiode on `pd_channel`) with its OWN clock: `adc_fs` Hz off by
+        `adc_ppm`, sample 0 `adc_start_s` before the probe's, blocks ending `adc_lag_s` (plus up to
+        `adc_jitter_s`) before the probe's block. The light, and with it every spike, then comes
+        `screen_delay_s` after the TTL. probe_data: send one probe channel as exact blocks."""
         super().__init__(daemon=True, name="fake-open-ephys")
         import zmq
         self.zmq = zmq
@@ -482,6 +494,20 @@ class FakeOpenEphys(threading.Thread):
             rep.bind("tcp://%s:%d" % (host, base_port + 2 * p + 1))
             self.pubs.append(pub)
             self.reps.append(rep)
+        self.adc = None
+        if adc_port:
+            apub = self.ctx.socket(zmq.PUB)
+            apub.bind("tcp://%s:%d" % (host, adc_port))
+            arep = self.ctx.socket(zmq.REP)
+            arep.bind("tcp://%s:%d" % (host, adc_port + 1))
+            self.reps.append(arep)
+            self.adc = {"pub": apub, "fs": float(adc_fs), "fs_true": float(adc_fs) * (1.0 + adc_ppm * 1e-6),
+                        "start": float(adc_start_s), "lag": float(adc_lag_s), "jit": float(adc_jitter_s),
+                        "delay": float(screen_delay_s), "next": None, "et": [], "el": [], "ttl_ch": int(ttl_channel),
+                        "pd_ch": int(pd_channel), "rng": np.random.default_rng(11), "held": [], "p_next": None}
+        self.digital_ttl = bool(digital_ttl)
+        self.probe_data = bool(probe_data)
+        self.probe_data_channels = int(probe_data_channels)
         self.stream_names = ["ProbeA", "ProbeB", "ProbeC", "ProbeD"][:n_probes]
         self.t0 = None
         self.stop_flag = False
@@ -496,7 +522,36 @@ class FakeOpenEphys(threading.Thread):
         header["message_num"] = self.msg_num
         h = json.dumps(header).encode()
         parts = [envelope + b"\0", h] + ([payload] if payload is not None else [])
-        self.pubs[p].send_multipart(parts)
+        (self.adc["pub"] if p == "adc" else self.pubs[p]).send_multipart(parts)
+
+    def adc_to_probe(self, adc_sample):
+        """Ground truth: the probe sample number at the moment of an ADC sample."""
+        a = self.adc
+        return (np.asarray(adc_sample, np.float64) / a["fs_true"] - a["start"]) * self.world.fs
+
+    def _adc_block(self, now, ms):
+        a = self.adc
+        end = int((now - a["lag"] - a["rng"].uniform(0, a["jit"]) + a["start"]) * a["fs_true"])
+        if a["next"] is None:
+            a["next"] = max(0, end - 600)
+        if end <= a["next"]:
+            return
+        idx = np.arange(a["next"], end)
+        t = idx / a["fs_true"] - a["start"]                     # the moment of every sample (probe time, s)
+        et, el = np.asarray(a["et"]), np.asarray([a.get("lvl0", 0)] + a["el"])
+        lv = el[np.searchsorted(et, t, "right")]
+        lit = el[np.searchsorted(et + a["delay"], t, "right")]
+        ttl = (0.1 + 4.5 * lv + a["rng"].normal(0, 0.01, len(t))).astype(np.float32)
+        comb = ((t * 240.0) % 1.0) < 0.5                         # backlight flicker
+        pd = (0.05 + 0.6 * lit * comb + a["rng"].normal(0, 0.004, len(t))).astype(np.float32)
+        for ch, x in ((a["ttl_ch"], ttl), (a["pd_ch"], pd)):
+            self._send("adc", b"DATA", {"type": "data", "timestamp": ms, "data_size": 4 * len(x), "content": {
+                "stream": "OneBox-ADC", "channel_num": ch, "channel_name": "ADC%d" % ch, "num_samples": len(x),
+                "sample_num": int(a["next"]), "sample_rate": a["fs"]}}, x.tobytes())
+        a["next"] = end
+        if len(a["et"]) > 4000:                                  # old edges: keep only the level they left
+            a["lvl0"] = a["el"][1999]
+            del a["et"][:2000], a["el"][:2000]
 
     def run(self):
         zmq = self.zmq
@@ -519,6 +574,31 @@ class FakeOpenEphys(threading.Thread):
             now = self.now()
             spikes, ttls = self.world.step(last, now)
             last = now
+            ms = int(time.time() * 1000)
+            if self.adc is not None:                 # the light (and every spike) comes screen_delay after the TTL
+                dn = int(round(self.adc["delay"] * self.world.fs))
+                self.adc["held"].extend((p, s + dn, c) for p, s, c in spikes)
+                lim = int(now * self.world.fs)
+                spikes = [x for x in self.adc["held"] if x[1] < lim]
+                self.adc["held"] = [x for x in self.adc["held"] if x[1] >= lim]
+                for s, lv in ttls:
+                    self.adc["et"].append(s / self.world.fs)
+                    self.adc["el"].append(int(lv))
+                self._adc_block(now, ms)
+                if not self.digital_ttl:
+                    ttls = []
+            if self.probe_data:
+                pe = int(now * self.world.fs)
+                if self.adc is not None and self.adc["p_next"] is None:
+                    self.adc["p_next"] = pe - 600
+                p0 = self.adc["p_next"] if self.adc is not None else pe - 600
+                if pe > p0:
+                    for ch in range(self.probe_data_channels):
+                        self._send(0, b"DATA", {"type": "data", "timestamp": ms, "content": {
+                            "stream": self.stream_names[0], "channel_num": ch, "num_samples": pe - p0,
+                            "sample_num": p0, "sample_rate": self.world.fs}}, np.zeros(pe - p0, np.float32).tobytes())
+                if self.adc is not None:
+                    self.adc["p_next"] = pe
             for p, s, c in spikes:
                 self._send(p, b"EVENT", {"type": "spike", "timestamp": int(time.time() * 1000),
                                          "spike": {"stream": self.stream_names[p], "source_node": 102,
@@ -531,7 +611,7 @@ class FakeOpenEphys(threading.Thread):
                                          "content": {"stream": self.stream_names[0], "source_node": 100,
                                                      "type": 3, "sample_num": s}}, payload)
             # a little continuous data too, so the client's DATA filter is exercised
-            if now - t_data > 0.1:
+            if now - t_data > 0.1 and not self.probe_data:
                 t_data = now
                 for p in range(len(self.pubs)):
                     self._send(p, b"DATA", {"type": "data", "content": {
@@ -594,8 +674,9 @@ class FakeVisRig(threading.Thread):
         gaze = make_gaze(n_tot, seed=10 + self.run_count, frame_dur=self.hold / self.fps) if self.eye else None
         t_start = self.oe.now() + 0.5
         t_end = self.world.schedule_rfm(t_start, self.frames, self.geom.width_px, self.geom.height_px, self.hold,
-                                        self.fps, self.n_repeats, gaze=gaze)
+                                        self.fps, self.n_repeats, gaze=gaze, now_fn=self.oe.now)
         dur = self.hold / self.fps
+        t_start = t_end - n_tot * dur
         sent = 0
         rng = np.random.default_rng(self.run_count)
         self.rfm_stop = False
@@ -855,6 +936,11 @@ def main(argv=None):
     ap.add_argument("--repeats", type=int, default=1)
     ap.add_argument("--port", type=int, default=5556, help="first ZMQ data port")
     ap.add_argument("--ttl-line", type=int, default=0)
+    ap.add_argument("--adc-port", type=int, default=0,
+                    help="also send an ADC stream (analog TTL + photodiode, own clock) on this port; 0 = none")
+    ap.add_argument("--no-digital-ttl", action="store_true", help="with --adc-port: no TTL events on the probe")
+    ap.add_argument("--probe-data", action="store_true", help="send one probe channel of continuous data")
+    ap.add_argument("--adc-lag-ms", type=float, default=0.0, help="ADC blocks end this much before the probe's")
     ap.add_argument("--liverf-host", default="127.0.0.1")
     ap.add_argument("--no-eye", action="store_true", help="no eye movements / pupil data")
     ap.add_argument("--probe", default="np1", choices=["np1", "np2_1", "np2_4"],
@@ -871,7 +957,8 @@ def main(argv=None):
     layouts = [preset_layout("Probe%s" % "ABCD"[p], a.probe) for p in range(a.probes)]
     table = load_rf_table(a.rf_csv) if a.rf_csv else None
     world = World(Population(layouts, geom, rf_mode=a.rf_mode, rf_table=table))
-    oe = FakeOpenEphys(world, a.probes, a.port, a.ttl_line)
+    oe = FakeOpenEphys(world, a.probes, a.port, a.ttl_line, adc_port=a.adc_port, digital_ttl=not a.no_digital_ttl,
+                       probe_data=a.probe_data, adc_start_s=0.0037, adc_lag_s=a.adc_lag_ms / 1000.0)
     oe.start()
     http = None
     if a.oe_http_port:

@@ -190,6 +190,8 @@ class Core:
                      delay_ms=float(self.s["delay_ms"]), lags=[tuple(x) for x in self.s["lags_ms"]],
                      log=self.log)
         eng.set_eye_config(**self.s.get("eye", {}))
+        if self.s.get("ttl_mode", "analog") == "analog":
+            eng.late_s = 8.0                 # edges wait for the clock link in the first seconds
         eng.edge_hook = self.search.edge
         eng.keep_from_hook = self.search.keep_from
         if self.stack is not None:
@@ -202,8 +204,29 @@ class Core:
         self.stop_ev = mp.Event()
         srcs = [{"host": self.s["oe_host"], "port": int(src["port"]), "name": src["name"]}
                 for src in self.s["sources"]]
+        analog = None
+        self.status["adc"] = None
+        self._adc_said = {}
+        self._adc_t0 = time.time()
+        self.delay_measured = None
+        if self.s.get("ttl_mode", "analog") == "analog":
+            ad = self.s.get("adc") or {}
+            tsrc = min(int(self.s["ttl_source"]), len(self.s["sources"]) - 1)
+            pd = int(ad.get("pd_channel", -1))
+            analog = {"host": self.s["oe_host"], "port": int(ad.get("port", 5558)),
+                      "ttl_channel": int(ad.get("ttl_channel", 0)), "thr_v": float(ad.get("thr_v", 2.3)),
+                      "hyst_v": float(ad.get("hyst_v", 0.3)), "pd_channel": pd if pd >= 0 else None,
+                      "ttl_source": tsrc, "ttl_line": int(self.s["ttl_line"]),
+                      "fs_probe": float(self.s["sources"][tsrc].get("fs", 30000.0)),
+                      "spike_post": int(ad.get("spike_post", 32)), "offset_ms": float(ad.get("offset_ms", 0.0))}
+            for src in self.s["sources"]:
+                if abs(analog["port"] - int(src["port"])) <= 1:
+                    self.log("⚠ the ADC stream's data port %d collides with %s's ZMQ Interface (data port %d, and "
+                             "every ZMQ Interface also uses its data port + 1) - use %d for the ADC stream, in "
+                             "Open Ephys and here" % (analog["port"], src["name"], int(src["port"]),
+                                                      max(int(x["port"]) for x in self.s["sources"]) + 2))
         self.proc = mp.Process(target=receiver_main, args=(srcs, self.out_q, self.stop_ev,
-                                                           int(self.s.get("electrode_offset", 1))),
+                                                           int(self.s.get("electrode_offset", 1)), analog),
                                name="liverf-zmq", daemon=True)
         self.proc.start()
         self.status["sources"] = [{"name": src["name"], "port": src["port"]} for src in self.s["sources"]]
@@ -214,9 +237,14 @@ class Core:
                 self.log("⚠ VisRig link: UDP port %d is taken (%s) - is LiveRF already running?" % (LIVERF_PORT, e))
         else:
             self.link.set_peer(self.s["visrig_host"], VISRIG_PORT)
-        self.log("Listening to Open Ephys at %s port(s) %s; TTL = %s line %d; VisRig at %s" % (
-            self.s["oe_host"], ", ".join(str(x["port"]) for x in srcs),
-            self.s["sources"][int(self.s["ttl_source"])]["name"], int(self.s["ttl_line"]), self.s["visrig_host"]))
+        if analog:
+            ttl = "ADC %d of the stream on port %d (threshold %.2f V), on %s's clock" % (
+                analog["ttl_channel"], analog["port"], analog["thr_v"], self.s["sources"][analog["ttl_source"]]["name"])
+        else:
+            ttl = "%s line %d" % (self.s["sources"][int(self.s["ttl_source"])]["name"], int(self.s["ttl_line"]))
+        self.log("Listening to Open Ephys at %s port(s) %s; TTL = %s; screen delay %.1f ms; VisRig at %s" % (
+            self.s["oe_host"], ", ".join(str(x["port"]) for x in srcs), ttl, float(self.s["delay_ms"]),
+            self.s["visrig_host"]))
 
     def _stop_receiver(self):
         if self.proc is not None:
@@ -288,10 +316,77 @@ class Core:
                 eng.feed_spikes(m[1], m[2], m[3])
             elif kind == "ttl":
                 eng.feed_ttl(m[1], m[2], m[3], m[4])
+            elif kind == "ttl_raw":                          # analog TTL in use: digital events are only counted
+                for ln in np.unique(m[3]):
+                    eng.ttl_lines_seen[int(ln)] = eng.ttl_lines_seen.get(int(ln), 0) + int(np.sum(m[3] == ln))
+            elif kind == "adc":
+                self._adc(m[1])
+            elif kind == "log":
+                self.log("⚠ " + str(m[1]))
             elif kind == "status":
                 eng.note_latest(m[1], m[2].get("last_sample"))
                 if m[1] < len(self.status["sources"]):
                     self.status["sources"][m[1]].update(m[2])
+
+    def _adc(self, d):
+        """Once a second from the receiver: the analog TTL's signal, clock link and measured delay."""
+        eng = self.engine
+        said = self._adc_said
+
+        def once(key, text, again=None):
+            if said.get(key) != again:
+                said[key] = again
+                self.log(text)
+
+        d["delay_used_ms"] = eng.delay * 1000.0
+        self.status["adc"] = d
+        ad = self.s.get("adc") or {}
+        if d.get("age") is None:
+            if d.get("msgs", 0) == 0 and time.time() - self._adc_t0 > 8.0:
+                once("nodata", "⚠ no data from the ADC stream on port %s - add a second ZMQ Interface in Open "
+                     "Ephys with stream OneBox-ADC and data port %s, and start acquisition" % (d["port"], d["port"]))
+            return
+        if d.get("fs") is None:
+            if d.get("channels"):
+                once("chan", "⚠ the ADC ZMQ Interface sends channel(s) %s but not the TTL channel %d - select it "
+                     "in that ZMQ Interface's channel list" % (d["channels"], d["ttl_channel"]))
+            return
+        lo, hi = d.get("ttl_range") or (None, None)
+        if d.get("edges", 0) == 0 and lo is not None and np.isfinite(lo):
+            t_lo, t_hi = d["thr"]
+            if hi < t_hi or lo > t_lo:
+                once("range", "ADC %d sits at %.2f - %.2f V and has not crossed the threshold (%.2f / %.2f V) yet"
+                     % (d["ttl_channel"], lo, hi, t_lo, t_hi), again=(round(lo, 1), round(hi, 1)))
+        ck = d.get("clock") or {}
+        if d.get("assumed"):
+            once("clock", "⚠ no clock link between the ADC stream and the probe (no spikes, no probe data): the "
+                 "TTL times assume both streams started together - they may be off by many ms", again="assumed")
+        elif ck.get("ready") and ck.get("pairs", 0) >= 300:
+            how = ("block ends, exact" if ck["mode"] == "blocks" else "newest spike per block, ~1 ms")
+            once("clock", "ADC -> probe clock linked (%s): rate %+.1f ppm from nominal, ADC sample 0 = probe time "
+                 "%+.1f ms, single blocks scatter %.2f ms" % (how, ck["ppm"], ck["start_offset_ms"], ck["scatter_ms"]),
+                 again=ck["mode"])
+        sc = d.get("sync_check")
+        if sc and sc["n"] >= 20:
+            once("sync", "Clock check against the digital TTL line: the converted ADC edges are %+.2f ms from "
+                 "the digital edges (sd %.2f ms, %d edges)" % (sc["mean_ms"], sc["sd_ms"], sc["n"]),
+                 again=round(sc["mean_ms"], 1))
+        dl = d.get("delay") or {}
+        if dl.get("n", 0) >= 10:
+            self.delay_measured = dl["median_ms"]
+            armed = eng.run is not None and eng.run.get("armed")
+            if self.s.get("delay_auto", True) and not armed and abs(dl["median_ms"] - eng.delay * 1000.0) > 0.5 \
+                    and 0.0 <= dl["median_ms"] <= 120.0:
+                eng.delay = dl["median_ms"] / 1000.0
+                self.log("Screen delay from the photodiode: %.1f ms (spread %.1f ms, %d edges) - used from now on"
+                         % (dl["median_ms"], dl["spread_ms"], dl["n"]))
+            if dl.get("late", 0) + dl.get("early", 0) > said.get("late_n", 0):
+                said["late_n"] = dl.get("late", 0) + dl.get("early", 0)
+                self.log("⚠ photodiode: %d of the last %d light onsets came more than 12 ms off the usual delay "
+                         "(late or dropped frames)" % (said["late_n"], dl["n"]))
+        elif ad.get("pd_channel", -1) >= 0 and d.get("edges", 0) >= 40 and dl.get("onsets", 0) == 0:
+            once("pd", "⚠ %d TTL edges but no light onset on the photodiode channel (ADC %s) - the fixed screen "
+                 "delay of %.1f ms is used" % (d["edges"], d.get("pd_channel"), eng.delay * 1000.0))
 
     # ------------------------------------------------------------------ find receptive fields
     def _rf_set(self, state, msg):
@@ -671,7 +766,7 @@ class Core:
         sr = self.search
         return {"app": "LiveRF", "version": __version__, "saved": time.strftime("%Y-%m-%d %H:%M:%S"),
                 "sources": self.s["sources"], "ttl": [self.s["ttl_source"], self.s["ttl_line"]],
-                "delay_ms": self.s["delay_ms"], "geometry": self.geom.to_dict(), "cfg": sr.cfg,
+                "delay_ms": round(self.engine.delay * 1000.0, 2), "ttl_mode": self.s.get("ttl_mode"), "geometry": self.geom.to_dict(), "cfg": sr.cfg,
                 "targets": [{k: t.get(k) for k in ("id", "channels", "azi", "ele", "diam", "rf_pol", "best",
                                                     "results", "units")} for t in sr.targets]}
 
@@ -711,7 +806,8 @@ class Core:
         meta = {"app": "LiveRF", "version": __version__, "saved": time.strftime("%Y-%m-%d %H:%M:%S"),
                 "frames": self.stack.path if self.stack else None, "geometry": self.geom.to_dict(),
                 "sources": self.s["sources"], "ttl": [self.s["ttl_source"], self.s["ttl_line"]],
-                "delay_ms": self.s["delay_ms"], "runs": list(self.engine.runs_used), "extra": extra}
+                "delay_ms": round(self.engine.delay * 1000.0, 2), "ttl_mode": self.s.get("ttl_mode"),
+                "adc": self.status.get("adc"), "runs": list(self.engine.runs_used), "extra": extra}
         arrays = dict(st)
         if res is not None:
             for k in ("q_on", "q_off", "lag_on", "lag_off", "polarity", "centre", "sigma", "angle", "diam", "q"):

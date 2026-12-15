@@ -353,6 +353,9 @@ class MapPanel(QtWidgets.QWidget):
 
 
 # ---------------------------------------------------------------------- settings dialog
+DEFAULT_ADC = dict(settings_mod.DEFAULTS["adc"])
+
+
 class SettingsDialog(QtWidgets.QDialog):
     def __init__(self, s, parent=None):
         super().__init__(parent)
@@ -374,7 +377,7 @@ class SettingsDialog(QtWidgets.QDialog):
             self._add_row(src)
         f1.addRow(self.t)
         hb = QtWidgets.QHBoxLayout()
-        hb.addWidget(button("+ Probe", slot=lambda: self._add_row({"name": "ProbeB", "port": 5558, "channels": 384,
+        hb.addWidget(button("+ Probe", slot=lambda: self._add_row({"name": "ProbeB", "port": 5560, "channels": 384,
                                                                    "probe": "auto"})))
         hb.addWidget(button("− Remove", slot=lambda: self.t.removeRow(self.t.currentRow())))
         hb.addWidget(button("settings.xml…", slot=self._pick_xml,
@@ -390,20 +393,91 @@ class SettingsDialog(QtWidgets.QDialog):
         f1.addRow("Electrode name offset", self.sp_off)
         g2 = QtWidgets.QGroupBox("Stimulus TTL")
         f2 = QtWidgets.QFormLayout(g2)
+        ad = dict(DEFAULT_ADC, **(s.get("adc") or {}))
+        self.c_mode = QtWidgets.QComboBox()
+        self.c_mode.addItem("Analog: an ADC channel, thresholded by LiveRF", "analog")
+        self.c_mode.addItem("Digital: TTL events of a probe stream", "digital")
+        self.c_mode.setCurrentIndex(0 if s.get("ttl_mode", "analog") == "analog" else 1)
+        self.c_mode.setToolTip("Analog: the TTL is wired to a OneBox ADC input (IO 0-11). Add a second ZMQ Interface "
+                               "in Open Ephys with stream OneBox-ADC.\nDigital: the TTL is on the OneBox SYNC input "
+                               "or another digital line and Open Ephys shows it as TTL events.")
+        f2.addRow("TTL comes from", self.c_mode)
+        self.sp_aport = QtWidgets.QSpinBox()
+        self.sp_aport.setRange(1000, 65535)
+        self.sp_aport.setValue(int(ad["port"]))
+        self.sp_aport.setToolTip("Data port of the ZMQ Interface whose stream is OneBox-ADC. Not the probe's port + 1: every ZMQ "
+                                 "Interface also uses its data port + 1 (probe on 5556 -> ADC on 5558)")
+        f2.addRow("ADC stream data port", self.sp_aport)
+        self.sp_ach = QtWidgets.QSpinBox()
+        self.sp_ach.setRange(0, 63)
+        self.sp_ach.setValue(int(ad["ttl_channel"]))
+        self.sp_ach.setToolTip("ADC input the stimulus TTL is wired to (IO 0 = channel 0). It must be among the "
+                               "channels selected in that ZMQ Interface")
+        f2.addRow("TTL on ADC channel", self.sp_ach)
+        self.sp_athr = QtWidgets.QDoubleSpinBox()
+        self.sp_athr.setRange(-10, 10)
+        self.sp_athr.setDecimals(2)
+        self.sp_athr.setSingleStep(0.1)
+        self.sp_athr.setSuffix(" V")
+        self.sp_athr.setValue(float(ad["thr_v"]))
+        self.sp_athr.setToolTip("Halfway between the low and the high level of the TTL (0.1 V and 4.6 V -> 2.3 V)")
+        f2.addRow("Threshold", self.sp_athr)
+        self.sp_ahys = QtWidgets.QDoubleSpinBox()
+        self.sp_ahys.setRange(0, 5)
+        self.sp_ahys.setDecimals(2)
+        self.sp_ahys.setSingleStep(0.05)
+        self.sp_ahys.setSuffix(" V")
+        self.sp_ahys.setValue(float(ad["hyst_v"]))
+        self.sp_ahys.setToolTip("An edge counts when the signal passes threshold + half of this going up, or "
+                                "threshold - half of this going down, so noise at the threshold cannot make extra edges")
+        f2.addRow("Hysteresis", self.sp_ahys)
+        self.sp_apd = QtWidgets.QSpinBox()
+        self.sp_apd.setRange(-1, 63)
+        self.sp_apd.setSpecialValueText("none")
+        self.sp_apd.setValue(int(ad["pd_channel"]))
+        self.sp_apd.setToolTip("ADC input of the photodiode on the screen's sync patch (IO 7 = channel 7); "
+                               "'none' if there is no photodiode. Select this channel in the ZMQ Interface too")
+        f2.addRow("Photodiode on ADC channel", self.sp_apd)
+        self.sp_aoff = QtWidgets.QDoubleSpinBox()
+        self.sp_aoff.setRange(-50, 50)
+        self.sp_aoff.setDecimals(2)
+        self.sp_aoff.setSuffix(" ms")
+        self.sp_aoff.setValue(float(ad.get("offset_ms", 0.0)))
+        self.sp_aoff.setToolTip("Leave 0 unless you have measured it: the value LiveRF logs as 'Clock check against "
+                                "the digital TTL line' when the TTL is also wired to SYNC. It is subtracted from "
+                                "every converted edge time")
+        f2.addRow("Clock correction", self.sp_aoff)
+        self.cb_dauto = QtWidgets.QCheckBox("Use the delay the photodiode measures (TTL edge to light onset)")
+        self.cb_dauto.setChecked(bool(s.get("delay_auto", True)))
+        self.cb_dauto.setToolTip("LiveRF takes the median over the last light onsets and uses it between runs. "
+                                 "Until it has ten onsets, and without a photodiode, the screen delay below is used")
+        f2.addRow(self.cb_dauto)
         self.c_src = QtWidgets.QComboBox()
         self.c_src.addItems([src["name"] for src in s["sources"]])
         self.c_src.setCurrentIndex(min(int(s["ttl_source"]), len(s["sources"]) - 1))
-        f2.addRow("TTL arrives on stream", self.c_src)
+        self.c_src.setToolTip("Digital: the stream whose TTL events are used. Analog: the probe whose clock the "
+                              "ADC edge times are converted to")
+        f2.addRow("TTL stream / clock", self.c_src)
         self.sp_line = QtWidgets.QSpinBox()
         self.sp_line.setRange(0, 63)
         self.sp_line.setValue(int(s["ttl_line"]))
+        self.sp_line.setToolTip("Digital: the TTL line used. Analog: if this line of the stream ever shows the same "
+                                "edges (TTL also wired to SYNC), LiveRF reports how well the two agree")
         f2.addRow("TTL line (0-based)", self.sp_line)
+
+        def _mode():
+            an = self.c_mode.currentData() == "analog"
+            for w in (self.sp_aport, self.sp_ach, self.sp_athr, self.sp_ahys, self.sp_apd, self.sp_aoff, self.cb_dauto):
+                w.setEnabled(an)
+        self.c_mode.currentIndexChanged.connect(_mode)
+        _mode()
         self.sp_delay = QtWidgets.QDoubleSpinBox()
         self.sp_delay.setRange(-200, 500)
         self.sp_delay.setDecimals(1)
         self.sp_delay.setSuffix(" ms")
         self.sp_delay.setValue(float(s["delay_ms"]))
-        self.sp_delay.setToolTip("TTL-to-light delay to add to every frame onset (photodiode / camera measurement)")
+        self.sp_delay.setToolTip("TTL-to-light delay added to every frame onset. About 33 ms on this rig (two frames "
+                                 "at 60 Hz); replaced by the photodiode's own measurement when that is switched on")
         f2.addRow("Screen delay", self.sp_delay)
         g3 = QtWidgets.QGroupBox("VisRig")
         f3 = QtWidgets.QFormLayout(g3)
@@ -536,6 +610,11 @@ class SettingsDialog(QtWidgets.QDialog):
         s["ttl_source"] = min(self.c_src.currentIndex(), len(s["sources"]) - 1)
         s["ttl_line"] = self.sp_line.value()
         s["delay_ms"] = self.sp_delay.value()
+        s["ttl_mode"] = self.c_mode.currentData()
+        s["adc"] = dict(DEFAULT_ADC, **(s.get("adc") or {}))
+        s["adc"].update(port=self.sp_aport.value(), ttl_channel=self.sp_ach.value(), thr_v=self.sp_athr.value(),
+                        hyst_v=self.sp_ahys.value(), pd_channel=self.sp_apd.value(), offset_ms=self.sp_aoff.value())
+        s["delay_auto"] = self.cb_dauto.isChecked()
         s["visrig_host"] = self.e_vr.text().strip()
         s["oe_record"] = self.cb_rec.isChecked()
         s["rec_pre_s"] = self.sp_pre.value()
@@ -866,7 +945,10 @@ class MainWindow(QtWidgets.QMainWindow):
         from ..sim import sim_frames_path
         frames = sim_frames_path()
         self.s["_before_sim"] = {k: self.s[k] for k in ("oe_host", "visrig_host", "sources", "ttl_source",
-                                                       "ttl_line", "frames_path", "geometry", "oe_http_port")}
+                                                       "ttl_line", "frames_path", "geometry", "oe_http_port",
+                                                       "ttl_mode", "delay_ms")}
+        self.s["ttl_mode"] = "digital"                            # the simulator sends TTL events, no ADC stream
+        self.s["delay_ms"] = 0.0
         self.s["oe_http_port"] = 37498                            # the simulator's fake Open Ephys HTTP server
         self.s["oe_host"] = "127.0.0.1"
         self.s["visrig_host"] = "127.0.0.1"
@@ -1087,7 +1169,36 @@ class MainWindow(QtWidgets.QMainWindow):
         un = [n for s in srcs for n in (s.get("unknown_names") or [])]
         lines = st.get("ttl_lines") or {}
         ttl_line = int(self.s["ttl_line"])
-        if st.get("ttl_seen"):
+        adc = st.get("adc")
+        if self.s.get("ttl_mode", "analog") == "analog":
+            tip = "Stimulus TTL from the ADC stream (Connections > Stimulus TTL)"
+            if not adc or adc.get("age") is None or adc["age"] > 3:
+                set_chip(self.chip_ttl, "TTL: no ADC data (port %s)" % (self.s.get("adc") or {}).get("port", 5558),
+                         "warn")
+            elif adc.get("fs") is None:
+                set_chip(self.chip_ttl, "TTL: ADC %s not sent" % adc.get("ttl_channel"), "warn")
+            else:
+                ck = adc.get("clock") or {}
+                dl = adc.get("delay") or {}
+                txt = "TTL ADC %s: %s edges" % (adc.get("ttl_channel"), fmt_k(adc.get("edges", 0)))
+                txt += " · delay %.1f ms%s" % (adc.get("delay_used_ms", 0.0), "" if dl.get("n", 0) >= 10 else " (fixed)")
+                state = "ok"
+                if adc.get("assumed") or not ck.get("ready"):
+                    txt += " · clock not linked"
+                    state = "warn"
+                elif ck.get("mode") == "spikes":
+                    txt += " · clock ~1 ms"
+                set_chip(self.chip_ttl, txt, state)
+                lo, hi = adc.get("ttl_range") or (0, 0)
+                tip = ("ADC %s now %s (%.2f - %.2f V)\nclock link: %s\nphotodiode: %s" % (
+                    adc.get("ttl_channel"), "high" if adc.get("level") else "low", lo, hi,
+                    ("%s, %+.1f ppm, start offset %+.1f ms, block scatter %.2f ms" % (
+                        ck.get("mode"), ck.get("ppm", 0), ck.get("start_offset_ms", 0), ck.get("scatter_ms", 0)))
+                    if ck.get("ready") else "waiting",
+                    ("median %.1f ms, spread %.1f ms, %d onsets" % (dl["median_ms"], dl["spread_ms"], dl["n"]))
+                    if dl.get("n") else "no light onsets yet"))
+            self.chip_ttl.setToolTip(tip)
+        elif st.get("ttl_seen"):
             set_chip(self.chip_ttl, "TTL line %d: %s edges" % (ttl_line, fmt_k(st["ttl_seen"])), "ok")
         elif lines:
             set_chip(self.chip_ttl, "TTL: edges on line(s) %s, none on %d" % (

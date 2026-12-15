@@ -76,12 +76,43 @@ The simulated units sit like a typical recording: one long single shank (Neuropi
 2. Signal chain per probe: **OneBox → Record Node → (filter / CAR) → Spike Detector → ZMQ Interface**.
 3. **Spike Detector:** Configure → count **384**, type *single electrode* → +. Threshold type **MED** (multiple of each channel's median) works well. LiveRF reads the channel from the trailing number of each electrode's name ("Electrode 17" → channel 16). If you rename electrodes, keep the number at the end. Unknown names are shown in the status bar.
 4. **ZMQ Interface:** one per probe stream, set to that stream. Ports 5556 for ProbeA and 5558 for ProbeB (each uses its port and the next one for heartbeats). LiveRF shows up in the plugin's client list, green while it runs.
-5. **Stimulus TTL:** the ZMQ Interface only forwards TTLs of the stream it is set to. Use either the probe stream that carries the TTL, or an extra ZMQ Interface on the stream with the TTL input (add it as a source in LiveRF). Then pick that source and line in **Setup → Connections**. The **TTL chip** in the header lists the lines where edges arrive, so a wrong line is easy to spot.
+5. **Stimulus TTL:** two ways, chosen in **Setup → Connections → Stimulus TTL**. *Analog* (the default): the TTL is wired to a OneBox ADC input and LiveRF thresholds the trace itself - see [Analog TTL](#analog-ttl-onebox-adc-input). *Digital*: the TTL reaches Open Ephys as TTL events (for example on the OneBox SYNC input); the ZMQ Interface only forwards TTLs of the stream it is set to, so pick that stream and line. The **TTL chip** in the header shows what arrives.
 6. **Probe layout** (Setup → Connections → *Probe*, one per stream):
    - **Auto** (default): LiveRF reads the probe Open Ephys is using on this PC from its live config (`%LOCALAPPDATA%\Open Ephys\configs-api10\recoveryConfig.xml`), with the real site positions. It re-checks every few seconds, so swapping a 4-shank NP2.0 for a single-shank probe (or changing the electrode configuration) is picked up by itself; the log says *"probe layout changed in Open Ephys"*. The maps are kept, only positions, shanks and depths change.
    - **Neuropixels 1.0 (1 shank)**, **Neuropixels 2.0, 1 shank**, **Neuropixels 2.0, 4 shanks**: bank-0 layouts, for when Open Ephys runs on another PC.
    - A **settings.xml** of a recording with the same probe configuration (*settings.xml…*) overrides both.
    The log shows which layout each stream uses at start-up (channels, shanks, depth span).
+
+## Analog TTL (OneBox ADC input)
+
+Use this when the stimulus TTL goes into one of the OneBox's ADC inputs (IO 0-11) rather than the SYNC input. With nothing on SYNC, the probe's TTL line 0 just sits high and never shows an edge.
+
+**Open Ephys**
+
+1. Add a **second ZMQ Interface**, set its stream to **OneBox-ADC** and its data port to **5558**. Not 5557: every ZMQ Interface also opens "data port + 1", so the probe's interface on 5556 already uses 5557.
+2. Leave its channel list as it is (all 12), or select at least the TTL and the photodiode channel.
+3. Optional, for the exact clock link: in the **probe's** ZMQ Interface select **one** channel instead of all 384. Spikes are sent regardless of that selection.
+
+**LiveRF** (Setup → Connections → Stimulus TTL): *TTL comes from* = Analog, the ADC stream's data port, the TTL's ADC channel, threshold and hysteresis (0.1 V low / 4.6 V high → 2.3 V and 0.3 V), and the photodiode's ADC channel.
+
+**How the edges are found.** LiveRF reads the TTL channel sample by sample. An edge counts when the trace rises above threshold + half the hysteresis, or falls below threshold - half the hysteresis, so noise sitting at the threshold cannot produce extra edges.
+
+**How the edge times get onto the probe's clock.** The ADC stream counts its own samples (30300.5 Hz here) and the probe counts its own (30 kHz). Without a shared sync line nothing in the signals themselves says which ADC sample belongs to which probe sample. What links them is Open Ephys: in every processing cycle it hands each stream the block of samples that arrived since the last cycle, so the end of the ADC block and the end of the probe block of one cycle are (nearly) the same moment. Each cycle gives one pair *(ADC sample number, probe sample number)*; LiveRF fits a straight line through the last few thousand pairs and converts every edge with it. The line gives both the true rate ratio of the two clocks and the offset between their sample counters.
+
+- With one probe channel sent (step 3) both block ends are exact.
+- Otherwise LiveRF takes the newest spike of each cycle as the end of the probe's block. A spike is always a little older than the block end, so LiveRF moves the line to the upper edge of the pairs and adds the Spike Detector's post-peak samples. Good to about a millisecond, and it needs spikes.
+- With neither, after 20 s LiveRF assumes both streams started together and says so in the log; do not trust the timing then.
+
+**How accurate.** Single pairs scatter by a millisecond or so, because the two streams' packets do not arrive in step; the line through hundreds of them is good to a few hundredths of a millisecond, and the 30 µs ADC sample sets the floor. In the simulator (an ADC stream with its own clock, 40 ppm off, started 3.7 ms apart) the converted edges are within 0.03 ms of the truth with exact block ends, and within 0.1 ms from spikes alone (the simulator's spikes are ideal; expect about 1 ms on the rig).
+
+What the line **cannot** show is a constant difference between the two streams' paths into Open Ephys. If the ADC samples always reach Open Ephys 2 ms later than the probe's, every edge is 2 ms late and nothing in the pairs reveals it. Two ways to pin that down:
+
+- **Direct check, once:** put a T-piece on the TTL and connect it to the OneBox **SYNC** input as well, for one short run. The probe's TTL line 0 then carries the same edges digitally, and LiveRF logs *"Clock check against the digital TTL line: the converted ADC edges are +x.xx ms from the digital edges"*. That number is the constant; if it is not near zero, enter it as *Clock correction* in Setup (it is subtracted from every edge), or keep the T-piece in and switch to Digital.
+- **Plausibility, always:** the *"ADC -> probe clock linked"* line reports the start offset. Both streams come from one OneBox, so it should stay the same from one acquisition to the next and be small. For the superior colliculus the maps should be sharpest in the 50-100 ms window.
+
+**Photodiode.** An LCD backlight flickers, so a lit sync patch is a comb of fast pulses rather than a step. LiveRF takes the running maximum of the trace over 12 ms, which rises at the first pulse of a lit period, and reports every dark → light onset. The delay is the time from the TTL edge just before it; both are on the ADC clock, so no clock conversion is involved. LiveRF uses the median of the last onsets, changes it only between runs, and warns when onsets come more than 12 ms off the median (late or dropped frames). The patch is in one corner of the screen: an LCD draws from top to bottom over one frame, so the delay at the stimulus can differ from the patch's by up to a frame.
+
+Test without the rig: `python tests/test_analog_ttl.py`, or the full chain with `python tests/test_e2e.py --analog`.
 
 ## VisRig setup
 
@@ -104,8 +135,8 @@ VisRig (from the version with the LiveRF link): **Rig setup → LiveRF link**. T
 ## First rig day: checks
 
 - **TTL:** run a short RFM. The log should say *"N TTL edges, all matched"*. A mismatch means a wrong line or stream.
-- **Time base:** LiveRF converts every stream's sample numbers to seconds and assumes the TTL stream and the probe streams start together. That should hold for one OneBox, but check it: RFs should be sharpest in the 50–100 ms window for SC. If the best window is consistently 0–50 ms or 150–250 ms, the streams are offset.
-- **Screen delay:** if the photodiode or camera shows a fixed TTL → light delay, enter it in Setup (*Screen delay*). It is added to every frame onset.
+- **Time base:** digital TTL events must be on the probe's own stream. An analog TTL is converted from the ADC stream's clock to the probe's; the log line *"ADC -> probe clock linked"* gives the rate difference and the scatter. See [Analog TTL](#analog-ttl-onebox-adc-input) for what that can and cannot guarantee, and for the one-time check.
+- **Screen delay:** with a photodiode on an ADC input LiveRF measures the TTL → light delay itself and uses it (log: *"Screen delay from the photodiode"*). Without one, enter the delay in Setup (*Screen delay*, default 33 ms: two frames at 60 Hz). It is added to every frame onset.
 - **Memory:** maps for 2 × 384 channels with 2.5° pixels take about 400 MB of RAM. Larger map pixels use less.
 
 ## Stimulus search (adequate stimulus)

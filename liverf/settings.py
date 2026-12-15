@@ -25,7 +25,17 @@ DEFAULTS = {
     "electrode_offset": 1,                  # 'Electrode 1' = channel 0
     "ttl_source": 0,                        # which source's stream carries the stimulus TTL
     "ttl_line": 0,                          # TTL line as Open Ephys numbers it (0-based)
-    "delay_ms": 0.0,                        # TTL -> light delay to add (photodiode / camera measurement)
+    "ttl_mode": "analog",                   # "analog": threshold an ADC channel; "digital": TTL events of a stream
+    "adc": {"port": 5558,                   # data port of the ZMQ Interface that sends the OneBox-ADC stream
+                                            # (not 5557: every ZMQ Interface also uses its data port + 1)
+            "ttl_channel": 0,               # ADC input the stimulus TTL is wired to
+            "thr_v": 2.3, "hyst_v": 0.3,    # edge threshold and its hysteresis (V)
+            "pd_channel": 7,                # ADC input of the photodiode; -1 = none
+            "offset_ms": 0.0,               # measured constant error of the converted edges (subtracted)
+            "spike_post": 32},              # Spike Detector post-peak samples (clock link from spikes)
+    "delay_ms": 33.0,                       # TTL -> light delay to add (about two frames at 60 Hz)
+    "delay_auto": True,                     # use the delay the photodiode measures, once it has one
+    "settings_rev": 2,
     "visrig_host": "192.168.10.2",
     "oe_record": True,                      # VisRig may ask LiveRF to start / stop the Open Ephys recording
     "oe_http_port": 37497,                  # Open Ephys GUI HTTP server
@@ -54,6 +64,10 @@ def load():
                 s[k].update(v)
             else:
                 s[k] = v
+        if int(saved.get("settings_rev", 1)) < 2:           # settings from before the analog TTL (1.1)
+            if float(s.get("delay_ms") or 0.0) == 0.0:
+                s["delay_ms"] = DEFAULTS["delay_ms"]        # the old default 0 was never a measured value
+            s["settings_rev"] = 2
     except FileNotFoundError:
         pass
     except Exception:

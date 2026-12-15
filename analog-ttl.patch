@@ -1,0 +1,973 @@
+diff --git a/README.md b/README.md
+index 28686ec..7005a92 100644
+--- a/README.md
++++ b/README.md
+@@ -76,13 +76,44 @@ The simulated units sit like a typical recording: one long single shank (Neuropi
+ 2. Signal chain per probe: **OneBox → Record Node → (filter / CAR) → Spike Detector → ZMQ Interface**.
+ 3. **Spike Detector:** Configure → count **384**, type *single electrode* → +. Threshold type **MED** (multiple of each channel's median) works well. LiveRF reads the channel from the trailing number of each electrode's name ("Electrode 17" → channel 16). If you rename electrodes, keep the number at the end. Unknown names are shown in the status bar.
+ 4. **ZMQ Interface:** one per probe stream, set to that stream. Ports 5556 for ProbeA and 5558 for ProbeB (each uses its port and the next one for heartbeats). LiveRF shows up in the plugin's client list, green while it runs.
+-5. **Stimulus TTL:** the ZMQ Interface only forwards TTLs of the stream it is set to. Use either the probe stream that carries the TTL, or an extra ZMQ Interface on the stream with the TTL input (add it as a source in LiveRF). Then pick that source and line in **Setup → Connections**. The **TTL chip** in the header lists the lines where edges arrive, so a wrong line is easy to spot.
++5. **Stimulus TTL:** two ways, chosen in **Setup → Connections → Stimulus TTL**. *Analog* (the default): the TTL is wired to a OneBox ADC input and LiveRF thresholds the trace itself - see [Analog TTL](#analog-ttl-onebox-adc-input). *Digital*: the TTL reaches Open Ephys as TTL events (for example on the OneBox SYNC input); the ZMQ Interface only forwards TTLs of the stream it is set to, so pick that stream and line. The **TTL chip** in the header shows what arrives.
+ 6. **Probe layout** (Setup → Connections → *Probe*, one per stream):
+    - **Auto** (default): LiveRF reads the probe Open Ephys is using on this PC from its live config (`%LOCALAPPDATA%\Open Ephys\configs-api10\recoveryConfig.xml`), with the real site positions. It re-checks every few seconds, so swapping a 4-shank NP2.0 for a single-shank probe (or changing the electrode configuration) is picked up by itself; the log says *"probe layout changed in Open Ephys"*. The maps are kept, only positions, shanks and depths change.
+    - **Neuropixels 1.0 (1 shank)**, **Neuropixels 2.0, 1 shank**, **Neuropixels 2.0, 4 shanks**: bank-0 layouts, for when Open Ephys runs on another PC.
+    - A **settings.xml** of a recording with the same probe configuration (*settings.xml…*) overrides both.
+    The log shows which layout each stream uses at start-up (channels, shanks, depth span).
+ 
++## Analog TTL (OneBox ADC input)
++
++Use this when the stimulus TTL goes into one of the OneBox's ADC inputs (IO 0-11) rather than the SYNC input. With nothing on SYNC, the probe's TTL line 0 just sits high and never shows an edge.
++
++**Open Ephys**
++
++1. Add a **second ZMQ Interface**, set its stream to **OneBox-ADC** and its data port to **5558**. Not 5557: every ZMQ Interface also opens "data port + 1", so the probe's interface on 5556 already uses 5557.
++2. Leave its channel list as it is (all 12), or select at least the TTL and the photodiode channel.
++3. Optional, for the exact clock link: in the **probe's** ZMQ Interface select **one** channel instead of all 384. Spikes are sent regardless of that selection.
++
++**LiveRF** (Setup → Connections → Stimulus TTL): *TTL comes from* = Analog, the ADC stream's data port, the TTL's ADC channel, threshold and hysteresis (0.1 V low / 4.6 V high → 2.3 V and 0.3 V), and the photodiode's ADC channel.
++
++**How the edges are found.** LiveRF reads the TTL channel sample by sample. An edge counts when the trace rises above threshold + half the hysteresis, or falls below threshold - half the hysteresis, so noise sitting at the threshold cannot produce extra edges.
++
++**How the edge times get onto the probe's clock.** The ADC stream counts its own samples (30300.5 Hz here) and the probe counts its own (30 kHz). Without a shared sync line nothing in the signals themselves says which ADC sample belongs to which probe sample. What links them is Open Ephys: in every processing cycle it hands each stream the block of samples that arrived since the last cycle, so the end of the ADC block and the end of the probe block of one cycle are (nearly) the same moment. Each cycle gives one pair *(ADC sample number, probe sample number)*; LiveRF fits a straight line through the last few thousand pairs and converts every edge with it. The line gives both the true rate ratio of the two clocks and the offset between their sample counters.
++
++- With one probe channel sent (step 3) both block ends are exact.
++- Otherwise LiveRF takes the newest spike of each cycle as the end of the probe's block. A spike is always a little older than the block end, so LiveRF moves the line to the upper edge of the pairs and adds the Spike Detector's post-peak samples. Good to about a millisecond, and it needs spikes.
++- With neither, after 20 s LiveRF assumes both streams started together and says so in the log; do not trust the timing then.
++
++**How accurate.** Single pairs scatter by a millisecond or so, because the two streams' packets do not arrive in step; the line through hundreds of them is good to a few hundredths of a millisecond, and the 30 µs ADC sample sets the floor. In the simulator (an ADC stream with its own clock, 40 ppm off, started 3.7 ms apart) the converted edges are within 0.03 ms of the truth with exact block ends, and within 0.1 ms from spikes alone (the simulator's spikes are ideal; expect about 1 ms on the rig).
++
++What the line **cannot** show is a constant difference between the two streams' paths into Open Ephys. If the ADC samples always reach Open Ephys 2 ms later than the probe's, every edge is 2 ms late and nothing in the pairs reveals it. Two ways to pin that down:
++
++- **Direct check, once:** put a T-piece on the TTL and connect it to the OneBox **SYNC** input as well, for one short run. The probe's TTL line 0 then carries the same edges digitally, and LiveRF logs *"Clock check against the digital TTL line: the converted ADC edges are +x.xx ms from the digital edges"*. That number is the constant; if it is not near zero, enter it as *Clock correction* in Setup (it is subtracted from every edge), or keep the T-piece in and switch to Digital.
++- **Plausibility, always:** the *"ADC -> probe clock linked"* line reports the start offset. Both streams come from one OneBox, so it should stay the same from one acquisition to the next and be small. For the superior colliculus the maps should be sharpest in the 50-100 ms window.
++
++**Photodiode.** An LCD backlight flickers, so a lit sync patch is a comb of fast pulses rather than a step. LiveRF takes the running maximum of the trace over 12 ms, which rises at the first pulse of a lit period, and reports every dark → light onset. The delay is the time from the TTL edge just before it; both are on the ADC clock, so no clock conversion is involved. LiveRF uses the median of the last onsets, changes it only between runs, and warns when onsets come more than 12 ms off the median (late or dropped frames). The patch is in one corner of the screen: an LCD draws from top to bottom over one frame, so the delay at the stimulus can differ from the patch's by up to a frame.
++
++Test without the rig: `python tests/test_analog_ttl.py`, or the full chain with `python tests/test_e2e.py --analog`.
++
+ ## VisRig setup
+ 
+ **Find receptive fields** (right panel) asks VisRig to play sparse noise and maps the RFs; it plays another run only while the number of RF channels still grows clearly (at most 4 runs), then stops. **Map more** adds one more run to the maps (weak or missing RFs); **Stop** ends it, keeping the maps. Mapping only runs when you ask - starting RFM in VisRig by hand works as before.
+@@ -104,8 +135,8 @@ VisRig (from the version with the LiveRF link): **Rig setup → LiveRF link**. T
+ ## First rig day: checks
+ 
+ - **TTL:** run a short RFM. The log should say *"N TTL edges, all matched"*. A mismatch means a wrong line or stream.
+-- **Time base:** LiveRF converts every stream's sample numbers to seconds and assumes the TTL stream and the probe streams start together. That should hold for one OneBox, but check it: RFs should be sharpest in the 50–100 ms window for SC. If the best window is consistently 0–50 ms or 150–250 ms, the streams are offset.
+-- **Screen delay:** if the photodiode or camera shows a fixed TTL → light delay, enter it in Setup (*Screen delay*). It is added to every frame onset.
++- **Time base:** digital TTL events must be on the probe's own stream. An analog TTL is converted from the ADC stream's clock to the probe's; the log line *"ADC -> probe clock linked"* gives the rate difference and the scatter. See [Analog TTL](#analog-ttl-onebox-adc-input) for what that can and cannot guarantee, and for the one-time check.
++- **Screen delay:** with a photodiode on an ADC input LiveRF measures the TTL → light delay itself and uses it (log: *"Screen delay from the photodiode"*). Without one, enter the delay in Setup (*Screen delay*, default 33 ms: two frames at 60 Hz). It is added to every frame onset.
+ - **Memory:** maps for 2 × 384 channels with 2.5° pixels take about 400 MB of RAM. Larger map pixels use less.
+ 
+ ## Stimulus search (adequate stimulus)
+diff --git a/liverf/core.py b/liverf/core.py
+index 6c30d01..3348219 100644
+--- a/liverf/core.py
++++ b/liverf/core.py
+@@ -190,6 +190,8 @@ class Core:
+                      delay_ms=float(self.s["delay_ms"]), lags=[tuple(x) for x in self.s["lags_ms"]],
+                      log=self.log)
+         eng.set_eye_config(**self.s.get("eye", {}))
++        if self.s.get("ttl_mode", "analog") == "analog":
++            eng.late_s = 8.0                 # edges wait for the clock link in the first seconds
+         eng.edge_hook = self.search.edge
+         eng.keep_from_hook = self.search.keep_from
+         if self.stack is not None:
+@@ -202,8 +204,29 @@ class Core:
+         self.stop_ev = mp.Event()
+         srcs = [{"host": self.s["oe_host"], "port": int(src["port"]), "name": src["name"]}
+                 for src in self.s["sources"]]
++        analog = None
++        self.status["adc"] = None
++        self._adc_said = {}
++        self._adc_t0 = time.time()
++        self.delay_measured = None
++        if self.s.get("ttl_mode", "analog") == "analog":
++            ad = self.s.get("adc") or {}
++            tsrc = min(int(self.s["ttl_source"]), len(self.s["sources"]) - 1)
++            pd = int(ad.get("pd_channel", -1))
++            analog = {"host": self.s["oe_host"], "port": int(ad.get("port", 5558)),
++                      "ttl_channel": int(ad.get("ttl_channel", 0)), "thr_v": float(ad.get("thr_v", 2.3)),
++                      "hyst_v": float(ad.get("hyst_v", 0.3)), "pd_channel": pd if pd >= 0 else None,
++                      "ttl_source": tsrc, "ttl_line": int(self.s["ttl_line"]),
++                      "fs_probe": float(self.s["sources"][tsrc].get("fs", 30000.0)),
++                      "spike_post": int(ad.get("spike_post", 32)), "offset_ms": float(ad.get("offset_ms", 0.0))}
++            for src in self.s["sources"]:
++                if abs(analog["port"] - int(src["port"])) <= 1:
++                    self.log("⚠ the ADC stream's data port %d collides with %s's ZMQ Interface (data port %d, and "
++                             "every ZMQ Interface also uses its data port + 1) - use %d for the ADC stream, in "
++                             "Open Ephys and here" % (analog["port"], src["name"], int(src["port"]),
++                                                      max(int(x["port"]) for x in self.s["sources"]) + 2))
+         self.proc = mp.Process(target=receiver_main, args=(srcs, self.out_q, self.stop_ev,
+-                                                           int(self.s.get("electrode_offset", 1))),
++                                                           int(self.s.get("electrode_offset", 1)), analog),
+                                name="liverf-zmq", daemon=True)
+         self.proc.start()
+         self.status["sources"] = [{"name": src["name"], "port": src["port"]} for src in self.s["sources"]]
+@@ -214,9 +237,14 @@ class Core:
+                 self.log("⚠ VisRig link: UDP port %d is taken (%s) - is LiveRF already running?" % (LIVERF_PORT, e))
+         else:
+             self.link.set_peer(self.s["visrig_host"], VISRIG_PORT)
+-        self.log("Listening to Open Ephys at %s port(s) %s; TTL = %s line %d; VisRig at %s" % (
+-            self.s["oe_host"], ", ".join(str(x["port"]) for x in srcs),
+-            self.s["sources"][int(self.s["ttl_source"])]["name"], int(self.s["ttl_line"]), self.s["visrig_host"]))
++        if analog:
++            ttl = "ADC %d of the stream on port %d (threshold %.2f V), on %s's clock" % (
++                analog["ttl_channel"], analog["port"], analog["thr_v"], self.s["sources"][analog["ttl_source"]]["name"])
++        else:
++            ttl = "%s line %d" % (self.s["sources"][int(self.s["ttl_source"])]["name"], int(self.s["ttl_line"]))
++        self.log("Listening to Open Ephys at %s port(s) %s; TTL = %s; screen delay %.1f ms; VisRig at %s" % (
++            self.s["oe_host"], ", ".join(str(x["port"]) for x in srcs), ttl, float(self.s["delay_ms"]),
++            self.s["visrig_host"]))
+ 
+     def _stop_receiver(self):
+         if self.proc is not None:
+@@ -288,11 +316,78 @@ class Core:
+                 eng.feed_spikes(m[1], m[2], m[3])
+             elif kind == "ttl":
+                 eng.feed_ttl(m[1], m[2], m[3], m[4])
++            elif kind == "ttl_raw":                          # analog TTL in use: digital events are only counted
++                for ln in np.unique(m[3]):
++                    eng.ttl_lines_seen[int(ln)] = eng.ttl_lines_seen.get(int(ln), 0) + int(np.sum(m[3] == ln))
++            elif kind == "adc":
++                self._adc(m[1])
++            elif kind == "log":
++                self.log("⚠ " + str(m[1]))
+             elif kind == "status":
+                 eng.note_latest(m[1], m[2].get("last_sample"))
+                 if m[1] < len(self.status["sources"]):
+                     self.status["sources"][m[1]].update(m[2])
+ 
++    def _adc(self, d):
++        """Once a second from the receiver: the analog TTL's signal, clock link and measured delay."""
++        eng = self.engine
++        said = self._adc_said
++
++        def once(key, text, again=None):
++            if said.get(key) != again:
++                said[key] = again
++                self.log(text)
++
++        d["delay_used_ms"] = eng.delay * 1000.0
++        self.status["adc"] = d
++        ad = self.s.get("adc") or {}
++        if d.get("age") is None:
++            if d.get("msgs", 0) == 0 and time.time() - self._adc_t0 > 8.0:
++                once("nodata", "⚠ no data from the ADC stream on port %s - add a second ZMQ Interface in Open "
++                     "Ephys with stream OneBox-ADC and data port %s, and start acquisition" % (d["port"], d["port"]))
++            return
++        if d.get("fs") is None:
++            if d.get("channels"):
++                once("chan", "⚠ the ADC ZMQ Interface sends channel(s) %s but not the TTL channel %d - select it "
++                     "in that ZMQ Interface's channel list" % (d["channels"], d["ttl_channel"]))
++            return
++        lo, hi = d.get("ttl_range") or (None, None)
++        if d.get("edges", 0) == 0 and lo is not None and np.isfinite(lo):
++            t_lo, t_hi = d["thr"]
++            if hi < t_hi or lo > t_lo:
++                once("range", "ADC %d sits at %.2f - %.2f V and has not crossed the threshold (%.2f / %.2f V) yet"
++                     % (d["ttl_channel"], lo, hi, t_lo, t_hi), again=(round(lo, 1), round(hi, 1)))
++        ck = d.get("clock") or {}
++        if d.get("assumed"):
++            once("clock", "⚠ no clock link between the ADC stream and the probe (no spikes, no probe data): the "
++                 "TTL times assume both streams started together - they may be off by many ms", again="assumed")
++        elif ck.get("ready") and ck.get("pairs", 0) >= 300:
++            how = ("block ends, exact" if ck["mode"] == "blocks" else "newest spike per block, ~1 ms")
++            once("clock", "ADC -> probe clock linked (%s): rate %+.1f ppm from nominal, ADC sample 0 = probe time "
++                 "%+.1f ms, single blocks scatter %.2f ms" % (how, ck["ppm"], ck["start_offset_ms"], ck["scatter_ms"]),
++                 again=ck["mode"])
++        sc = d.get("sync_check")
++        if sc and sc["n"] >= 20:
++            once("sync", "Clock check against the digital TTL line: the converted ADC edges are %+.2f ms from "
++                 "the digital edges (sd %.2f ms, %d edges)" % (sc["mean_ms"], sc["sd_ms"], sc["n"]),
++                 again=round(sc["mean_ms"], 1))
++        dl = d.get("delay") or {}
++        if dl.get("n", 0) >= 10:
++            self.delay_measured = dl["median_ms"]
++            armed = eng.run is not None and eng.run.get("armed")
++            if self.s.get("delay_auto", True) and not armed and abs(dl["median_ms"] - eng.delay * 1000.0) > 0.5 \
++                    and 0.0 <= dl["median_ms"] <= 120.0:
++                eng.delay = dl["median_ms"] / 1000.0
++                self.log("Screen delay from the photodiode: %.1f ms (spread %.1f ms, %d edges) - used from now on"
++                         % (dl["median_ms"], dl["spread_ms"], dl["n"]))
++            if dl.get("late", 0) + dl.get("early", 0) > said.get("late_n", 0):
++                said["late_n"] = dl.get("late", 0) + dl.get("early", 0)
++                self.log("⚠ photodiode: %d of the last %d light onsets came more than 12 ms off the usual delay "
++                         "(late or dropped frames)" % (said["late_n"], dl["n"]))
++        elif ad.get("pd_channel", -1) >= 0 and d.get("edges", 0) >= 40 and dl.get("onsets", 0) == 0:
++            once("pd", "⚠ %d TTL edges but no light onset on the photodiode channel (ADC %s) - the fixed screen "
++                 "delay of %.1f ms is used" % (d["edges"], d.get("pd_channel"), eng.delay * 1000.0))
++
+     # ------------------------------------------------------------------ find receptive fields
+     def _rf_set(self, state, msg):
+         self.rf_find["state"] = state
+@@ -671,7 +766,7 @@ class Core:
+         sr = self.search
+         return {"app": "LiveRF", "version": __version__, "saved": time.strftime("%Y-%m-%d %H:%M:%S"),
+                 "sources": self.s["sources"], "ttl": [self.s["ttl_source"], self.s["ttl_line"]],
+-                "delay_ms": self.s["delay_ms"], "geometry": self.geom.to_dict(), "cfg": sr.cfg,
++                "delay_ms": round(self.engine.delay * 1000.0, 2), "ttl_mode": self.s.get("ttl_mode"), "geometry": self.geom.to_dict(), "cfg": sr.cfg,
+                 "targets": [{k: t.get(k) for k in ("id", "channels", "azi", "ele", "diam", "rf_pol", "best",
+                                                     "results", "units")} for t in sr.targets]}
+ 
+@@ -711,7 +806,8 @@ class Core:
+         meta = {"app": "LiveRF", "version": __version__, "saved": time.strftime("%Y-%m-%d %H:%M:%S"),
+                 "frames": self.stack.path if self.stack else None, "geometry": self.geom.to_dict(),
+                 "sources": self.s["sources"], "ttl": [self.s["ttl_source"], self.s["ttl_line"]],
+-                "delay_ms": self.s["delay_ms"], "runs": list(self.engine.runs_used), "extra": extra}
++                "delay_ms": round(self.engine.delay * 1000.0, 2), "ttl_mode": self.s.get("ttl_mode"),
++                "adc": self.status.get("adc"), "runs": list(self.engine.runs_used), "extra": extra}
+         arrays = dict(st)
+         if res is not None:
+             for k in ("q_on", "q_off", "lag_on", "lag_off", "polarity", "centre", "sigma", "angle", "diam", "q"):
+diff --git a/liverf/engine.py b/liverf/engine.py
+index 26644af..7dc2748 100644
+--- a/liverf/engine.py
++++ b/liverf/engine.py
+@@ -13,9 +13,10 @@ from the SAME spike counts paired with frames shifted by a fixed part of the sta
+ rate and burstiness but lose the receptive field): score = peak z / mean null peak z. Noise channels
+ score ~1; a clear receptive field scores 1.5 and up.
+ 
+-Time base: every Open Ephys stream's sample numbers are divided by that stream's sample rate. The
+-OneBox clocks its probe and ADC streams together, so the TTL stream and the spike streams share t = 0
+-at acquisition start. Check this once on the rig (see README, "First rig day").
++Time base: every Open Ephys stream's sample numbers are divided by that stream's sample rate. Digital
++TTL events must come from a stream on the probe's own clock. A TTL read from an ADC stream (the
++OneBox-ADC stream has its own sample counter and rate) reaches the engine already converted to the
++TTL source's sample numbers: see adc_ttl.ClockLink and the README, "Analog TTL".
+ """
+ from __future__ import annotations
+ 
+@@ -48,6 +49,7 @@ class Engine:
+         self.log = log
+         self.null_shifts = tuple(float(f) for f in null_shifts)
+         self.flush_frames = 50
++        self.late_s = 2.0               # how late a TTL edge may arrive and still find its spikes
+         # eye position (from VisRig's pupil tracking): frames are shifted by the eye rotation so the
+         # maps are in eye-centred coordinates; see set_eye_config()
+         self.eye_cfg = {"enabled": True, "radius_mm": 1.25, "sign_x": 1, "sign_y": -1, "max_deg": 20.0,
+@@ -495,7 +497,7 @@ class Engine:
+         if self.pending:
+             keep_from = self.pending[0][1] - 0.5
+         else:
+-            keep_from = self.t_now() - 2.0           # a frame onset can still arrive a little late
++            keep_from = self.t_now() - self.late_s   # a frame onset can still arrive a little late
+         if self.keep_from_hook is not None:
+             k = self.keep_from_hook()
+             if k is not None:
+diff --git a/liverf/gui/main.py b/liverf/gui/main.py
+index 5b0dc36..6fc715f 100644
+--- a/liverf/gui/main.py
++++ b/liverf/gui/main.py
+@@ -353,6 +353,9 @@ class MapPanel(QtWidgets.QWidget):
+ 
+ 
+ # ---------------------------------------------------------------------- settings dialog
++DEFAULT_ADC = dict(settings_mod.DEFAULTS["adc"])
++
++
+ class SettingsDialog(QtWidgets.QDialog):
+     def __init__(self, s, parent=None):
+         super().__init__(parent)
+@@ -374,7 +377,7 @@ class SettingsDialog(QtWidgets.QDialog):
+             self._add_row(src)
+         f1.addRow(self.t)
+         hb = QtWidgets.QHBoxLayout()
+-        hb.addWidget(button("+ Probe", slot=lambda: self._add_row({"name": "ProbeB", "port": 5558, "channels": 384,
++        hb.addWidget(button("+ Probe", slot=lambda: self._add_row({"name": "ProbeB", "port": 5560, "channels": 384,
+                                                                    "probe": "auto"})))
+         hb.addWidget(button("− Remove", slot=lambda: self.t.removeRow(self.t.currentRow())))
+         hb.addWidget(button("settings.xml…", slot=self._pick_xml,
+@@ -390,20 +393,91 @@ class SettingsDialog(QtWidgets.QDialog):
+         f1.addRow("Electrode name offset", self.sp_off)
+         g2 = QtWidgets.QGroupBox("Stimulus TTL")
+         f2 = QtWidgets.QFormLayout(g2)
++        ad = dict(DEFAULT_ADC, **(s.get("adc") or {}))
++        self.c_mode = QtWidgets.QComboBox()
++        self.c_mode.addItem("Analog: an ADC channel, thresholded by LiveRF", "analog")
++        self.c_mode.addItem("Digital: TTL events of a probe stream", "digital")
++        self.c_mode.setCurrentIndex(0 if s.get("ttl_mode", "analog") == "analog" else 1)
++        self.c_mode.setToolTip("Analog: the TTL is wired to a OneBox ADC input (IO 0-11). Add a second ZMQ Interface "
++                               "in Open Ephys with stream OneBox-ADC.\nDigital: the TTL is on the OneBox SYNC input "
++                               "or another digital line and Open Ephys shows it as TTL events.")
++        f2.addRow("TTL comes from", self.c_mode)
++        self.sp_aport = QtWidgets.QSpinBox()
++        self.sp_aport.setRange(1000, 65535)
++        self.sp_aport.setValue(int(ad["port"]))
++        self.sp_aport.setToolTip("Data port of the ZMQ Interface whose stream is OneBox-ADC. Not the probe's port + 1: every ZMQ "
++                                 "Interface also uses its data port + 1 (probe on 5556 -> ADC on 5558)")
++        f2.addRow("ADC stream data port", self.sp_aport)
++        self.sp_ach = QtWidgets.QSpinBox()
++        self.sp_ach.setRange(0, 63)
++        self.sp_ach.setValue(int(ad["ttl_channel"]))
++        self.sp_ach.setToolTip("ADC input the stimulus TTL is wired to (IO 0 = channel 0). It must be among the "
++                               "channels selected in that ZMQ Interface")
++        f2.addRow("TTL on ADC channel", self.sp_ach)
++        self.sp_athr = QtWidgets.QDoubleSpinBox()
++        self.sp_athr.setRange(-10, 10)
++        self.sp_athr.setDecimals(2)
++        self.sp_athr.setSingleStep(0.1)
++        self.sp_athr.setSuffix(" V")
++        self.sp_athr.setValue(float(ad["thr_v"]))
++        self.sp_athr.setToolTip("Halfway between the low and the high level of the TTL (0.1 V and 4.6 V -> 2.3 V)")
++        f2.addRow("Threshold", self.sp_athr)
++        self.sp_ahys = QtWidgets.QDoubleSpinBox()
++        self.sp_ahys.setRange(0, 5)
++        self.sp_ahys.setDecimals(2)
++        self.sp_ahys.setSingleStep(0.05)
++        self.sp_ahys.setSuffix(" V")
++        self.sp_ahys.setValue(float(ad["hyst_v"]))
++        self.sp_ahys.setToolTip("An edge counts when the signal passes threshold + half of this going up, or "
++                                "threshold - half of this going down, so noise at the threshold cannot make extra edges")
++        f2.addRow("Hysteresis", self.sp_ahys)
++        self.sp_apd = QtWidgets.QSpinBox()
++        self.sp_apd.setRange(-1, 63)
++        self.sp_apd.setSpecialValueText("none")
++        self.sp_apd.setValue(int(ad["pd_channel"]))
++        self.sp_apd.setToolTip("ADC input of the photodiode on the screen's sync patch (IO 7 = channel 7); "
++                               "'none' if there is no photodiode. Select this channel in the ZMQ Interface too")
++        f2.addRow("Photodiode on ADC channel", self.sp_apd)
++        self.sp_aoff = QtWidgets.QDoubleSpinBox()
++        self.sp_aoff.setRange(-50, 50)
++        self.sp_aoff.setDecimals(2)
++        self.sp_aoff.setSuffix(" ms")
++        self.sp_aoff.setValue(float(ad.get("offset_ms", 0.0)))
++        self.sp_aoff.setToolTip("Leave 0 unless you have measured it: the value LiveRF logs as 'Clock check against "
++                                "the digital TTL line' when the TTL is also wired to SYNC. It is subtracted from "
++                                "every converted edge time")
++        f2.addRow("Clock correction", self.sp_aoff)
++        self.cb_dauto = QtWidgets.QCheckBox("Use the delay the photodiode measures (TTL edge to light onset)")
++        self.cb_dauto.setChecked(bool(s.get("delay_auto", True)))
++        self.cb_dauto.setToolTip("LiveRF takes the median over the last light onsets and uses it between runs. "
++                                 "Until it has ten onsets, and without a photodiode, the screen delay below is used")
++        f2.addRow(self.cb_dauto)
+         self.c_src = QtWidgets.QComboBox()
+         self.c_src.addItems([src["name"] for src in s["sources"]])
+         self.c_src.setCurrentIndex(min(int(s["ttl_source"]), len(s["sources"]) - 1))
+-        f2.addRow("TTL arrives on stream", self.c_src)
++        self.c_src.setToolTip("Digital: the stream whose TTL events are used. Analog: the probe whose clock the "
++                              "ADC edge times are converted to")
++        f2.addRow("TTL stream / clock", self.c_src)
+         self.sp_line = QtWidgets.QSpinBox()
+         self.sp_line.setRange(0, 63)
+         self.sp_line.setValue(int(s["ttl_line"]))
++        self.sp_line.setToolTip("Digital: the TTL line used. Analog: if this line of the stream ever shows the same "
++                                "edges (TTL also wired to SYNC), LiveRF reports how well the two agree")
+         f2.addRow("TTL line (0-based)", self.sp_line)
++
++        def _mode():
++            an = self.c_mode.currentData() == "analog"
++            for w in (self.sp_aport, self.sp_ach, self.sp_athr, self.sp_ahys, self.sp_apd, self.sp_aoff, self.cb_dauto):
++                w.setEnabled(an)
++        self.c_mode.currentIndexChanged.connect(_mode)
++        _mode()
+         self.sp_delay = QtWidgets.QDoubleSpinBox()
+         self.sp_delay.setRange(-200, 500)
+         self.sp_delay.setDecimals(1)
+         self.sp_delay.setSuffix(" ms")
+         self.sp_delay.setValue(float(s["delay_ms"]))
+-        self.sp_delay.setToolTip("TTL-to-light delay to add to every frame onset (photodiode / camera measurement)")
++        self.sp_delay.setToolTip("TTL-to-light delay added to every frame onset. About 33 ms on this rig (two frames "
++                                 "at 60 Hz); replaced by the photodiode's own measurement when that is switched on")
+         f2.addRow("Screen delay", self.sp_delay)
+         g3 = QtWidgets.QGroupBox("VisRig")
+         f3 = QtWidgets.QFormLayout(g3)
+@@ -536,6 +610,11 @@ class SettingsDialog(QtWidgets.QDialog):
+         s["ttl_source"] = min(self.c_src.currentIndex(), len(s["sources"]) - 1)
+         s["ttl_line"] = self.sp_line.value()
+         s["delay_ms"] = self.sp_delay.value()
++        s["ttl_mode"] = self.c_mode.currentData()
++        s["adc"] = dict(DEFAULT_ADC, **(s.get("adc") or {}))
++        s["adc"].update(port=self.sp_aport.value(), ttl_channel=self.sp_ach.value(), thr_v=self.sp_athr.value(),
++                        hyst_v=self.sp_ahys.value(), pd_channel=self.sp_apd.value(), offset_ms=self.sp_aoff.value())
++        s["delay_auto"] = self.cb_dauto.isChecked()
+         s["visrig_host"] = self.e_vr.text().strip()
+         s["oe_record"] = self.cb_rec.isChecked()
+         s["rec_pre_s"] = self.sp_pre.value()
+@@ -866,7 +945,10 @@ class MainWindow(QtWidgets.QMainWindow):
+         from ..sim import sim_frames_path
+         frames = sim_frames_path()
+         self.s["_before_sim"] = {k: self.s[k] for k in ("oe_host", "visrig_host", "sources", "ttl_source",
+-                                                       "ttl_line", "frames_path", "geometry", "oe_http_port")}
++                                                       "ttl_line", "frames_path", "geometry", "oe_http_port",
++                                                       "ttl_mode", "delay_ms")}
++        self.s["ttl_mode"] = "digital"                            # the simulator sends TTL events, no ADC stream
++        self.s["delay_ms"] = 0.0
+         self.s["oe_http_port"] = 37498                            # the simulator's fake Open Ephys HTTP server
+         self.s["oe_host"] = "127.0.0.1"
+         self.s["visrig_host"] = "127.0.0.1"
+@@ -1087,7 +1169,36 @@ class MainWindow(QtWidgets.QMainWindow):
+         un = [n for s in srcs for n in (s.get("unknown_names") or [])]
+         lines = st.get("ttl_lines") or {}
+         ttl_line = int(self.s["ttl_line"])
+-        if st.get("ttl_seen"):
++        adc = st.get("adc")
++        if self.s.get("ttl_mode", "analog") == "analog":
++            tip = "Stimulus TTL from the ADC stream (Connections > Stimulus TTL)"
++            if not adc or adc.get("age") is None or adc["age"] > 3:
++                set_chip(self.chip_ttl, "TTL: no ADC data (port %s)" % (self.s.get("adc") or {}).get("port", 5558),
++                         "warn")
++            elif adc.get("fs") is None:
++                set_chip(self.chip_ttl, "TTL: ADC %s not sent" % adc.get("ttl_channel"), "warn")
++            else:
++                ck = adc.get("clock") or {}
++                dl = adc.get("delay") or {}
++                txt = "TTL ADC %s: %s edges" % (adc.get("ttl_channel"), fmt_k(adc.get("edges", 0)))
++                txt += " · delay %.1f ms%s" % (adc.get("delay_used_ms", 0.0), "" if dl.get("n", 0) >= 10 else " (fixed)")
++                state = "ok"
++                if adc.get("assumed") or not ck.get("ready"):
++                    txt += " · clock not linked"
++                    state = "warn"
++                elif ck.get("mode") == "spikes":
++                    txt += " · clock ~1 ms"
++                set_chip(self.chip_ttl, txt, state)
++                lo, hi = adc.get("ttl_range") or (0, 0)
++                tip = ("ADC %s now %s (%.2f - %.2f V)\nclock link: %s\nphotodiode: %s" % (
++                    adc.get("ttl_channel"), "high" if adc.get("level") else "low", lo, hi,
++                    ("%s, %+.1f ppm, start offset %+.1f ms, block scatter %.2f ms" % (
++                        ck.get("mode"), ck.get("ppm", 0), ck.get("start_offset_ms", 0), ck.get("scatter_ms", 0)))
++                    if ck.get("ready") else "waiting",
++                    ("median %.1f ms, spread %.1f ms, %d onsets" % (dl["median_ms"], dl["spread_ms"], dl["n"]))
++                    if dl.get("n") else "no light onsets yet"))
++            self.chip_ttl.setToolTip(tip)
++        elif st.get("ttl_seen"):
+             set_chip(self.chip_ttl, "TTL line %d: %s edges" % (ttl_line, fmt_k(st["ttl_seen"])), "ok")
+         elif lines:
+             set_chip(self.chip_ttl, "TTL: edges on line(s) %s, none on %d" % (
+diff --git a/liverf/oe_source.py b/liverf/oe_source.py
+index e7ed9ab..ed59e52 100644
+--- a/liverf/oe_source.py
++++ b/liverf/oe_source.py
+@@ -19,6 +19,13 @@ Output (to the parent, on a multiprocessing queue, every ~50 ms):
+     ("ttl", source_index, sample_nums int64[], lines int16[], states int8[])
+     ("status", source_index, dict)          connection / counters, about once a second
+     ("names", source_index, {electrode_name: channel})   when new electrode names appear
++
++Analog TTL (receiver_main(..., analog={...})): a further ZMQ Interface sends the OneBox-ADC stream.
++From it only the "DATA" envelope is read: the TTL channel is thresholded here (adc_ttl.Schmitt), the
++photodiode channel gives the TTL -> light delay, and the edges are converted to the TTL source's
++sample numbers (adc_ttl.ClockLink) before they go out as ordinary ("ttl", ...) messages. Digital TTL
++events of the probe streams then go out as ("ttl_raw", ...) and are only counted, and
++    ("adc", dict)                            once a second: signal ranges, edges, delay, clock link
+ """
+ from __future__ import annotations
+ 
+@@ -29,6 +36,8 @@ import uuid
+ 
+ import numpy as np
+ 
++from .adc_ttl import ClockLink, DelayMeter, Photodiode, Schmitt
++
+ _NUM = re.compile(r"(\d+)\s*$")
+ try:                                    # faster JSON if present; plain json works too
+     import orjson as _fastjson
+@@ -48,10 +57,12 @@ def electrode_channel(name, offset=1):
+     return int(m.group(1)) - int(offset)
+ 
+ 
+-def receiver_main(sources, out_q, stop_ev, name_offset=1):
++def receiver_main(sources, out_q, stop_ev, name_offset=1, analog=None):
+     """Process entry point.
+ 
+-    sources: list of dicts {host, port, name}; port = the plugin's Data Port."""
++    sources: list of dicts {host, port, name}; port = the plugin's Data Port.
++    analog:  None (digital TTL events), or {host, port, ttl_channel, thr_v, hyst_v, pd_channel (or None),
++             ttl_source, ttl_line, fs_probe, spike_post, offset_ms}: read the stimulus TTL from an ADC stream."""
+     import zmq
+     ctx = zmq.Context.instance()
+     poller = zmq.Poller()
+@@ -69,6 +80,30 @@ def receiver_main(sources, out_q, stop_ev, name_offset=1):
+         hb.append(None)
+         state.append({"spikes": 0, "ttls": 0, "unknown_names": set(), "names": {}, "last_rx": 0.0,
+                       "hb_ok": False, "last_sample": -1, "hb_sent": 0.0, "msgs": 0})
++    A = None
++    if analog:
++        sources = list(sources) + [{"host": analog["host"], "port": int(analog["port"]), "name": "ADC"}]
++        asub = ctx.socket(zmq.SUB)
++        asub.setsockopt(zmq.RCVHWM, 20000)
++        asub.setsockopt(zmq.SUBSCRIBE, b"DATA")
++        asub.connect("tcp://%s:%d" % (analog["host"], int(analog["port"])))
++        poller.register(asub, zmq.POLLIN)
++        subs.append(asub)
++        hb.append(None)
++        state.append({"last_rx": 0.0, "hb_ok": False, "hb_sent": 0.0, "msgs": 0})
++        tsrc = int(analog.get("ttl_source", 0))
++        subs[tsrc].setsockopt(zmq.SUBSCRIBE, b"DATA")       # one channel of the probe: exact block ends
++        A = {"i": len(sources) - 1, "tsrc": tsrc, "line": int(analog.get("ttl_line", 0)),
++             "ttl_ch": int(analog.get("ttl_channel", 0)),
++             "pd_ch": None if analog.get("pd_channel") is None else int(analog["pd_channel"]),
++             "fs_p": float(analog.get("fs_probe", 30000.0)), "fs": None,
++             "schmitt": Schmitt(analog.get("thr_v", 2.3), analog.get("hyst_v", 0.3)),
++             "pd": None, "meter": None, "blocks": None, "spikes": None,
++             "edges": [], "n_edges": 0, "chans": set(), "t_first": None, "assumed": False,
++             "pa": [], "pp": [], "ps": [],                 # unpaired block ends (ms, sample): ADC, probe, spikes
++             "grp": None, "probe_chans": set(), "probe_data": None, "probe_ch": None,
++             "ana": [], "dig": [], "level": None, "said": set()}
++    n_src = len(sources) - (1 if A else 0)
+     buf_s = [[] for _ in sources]           # (sample, channel)
+     buf_t = [[] for _ in sources]           # (sample, line, state)
+     last_flush = time.time()
+@@ -108,6 +143,155 @@ def receiver_main(sources, out_q, stop_ev, name_offset=1):
+             hb[i] = None
+             st["waiting"] = False
+ 
++
++    # ------------------------------------------------------------------ analog TTL (ADC stream)
++    def _match(la, lp, link):
++        """Pair block ends of the same Open Ephys cycle (same header time, within 6 ms)."""
++        while la and lp:
++            d = la[0][0] - lp[0][0]
++            if abs(d) <= 6:
++                link.add(la.pop(0)[1], lp.pop(0)[1])
++            elif d < 0:
++                la.pop(0)
++            else:
++                lp.pop(0)
++        del la[:-200], lp[:-200]
++
++    def _adc_init(fs):
++        A["fs"] = fs
++        A["t_first"] = time.time()
++        A["meter"] = DelayMeter(fs)
++        A["pd"] = Photodiode(fs) if A["pd_ch"] is not None else None
++        A["blocks"] = ClockLink(fs, A["fs_p"], "blocks")
++        A["spikes"] = ClockLink(fs, A["fs_p"], "spikes", post=float(analog.get("spike_post", 32)))
++        A["pa_s"] = []
++        A["onsets"] = []
++        A["a_end"] = -1
++
++    def _data(i, parts):
++        if i == A["tsrc"] and A["probe_data"] is False:      # still queued after the unsubscribe: skip unread
++            return
++        try:
++            h = _loads(parts[1])
++        except ValueError:
++            return
++        c = h.get("content") or {}
++        ch = int(c.get("channel_num", -1))
++        n = int(c.get("num_samples", 0))
++        s0 = int(c.get("sample_num", 0))
++        ts = h.get("timestamp")
++        if i == A["tsrc"]:                                   # the probe's own continuous data
++            if A["probe_data"] is False:
++                return
++            A["probe_chans"].add(ch)
++            if len(A["probe_chans"]) > 2:                    # all channels selected: far too much to read
++                A["probe_data"] = False
++                subs[i].setsockopt(zmq.UNSUBSCRIBE, b"DATA")
++                out_q.put(("log", "the ZMQ Interface of %s sends many channels of continuous data - LiveRF "
++                           "ignores them and links the clocks through the spike times instead. For the exact "
++                           "link select ONE channel in that ZMQ Interface (spikes are sent regardless)"
++                           % sources[i]["name"]))
++                return
++            if A["probe_ch"] is None:
++                A["probe_ch"] = ch
++            if ch == A["probe_ch"] and ts is not None and A["fs"]:
++                A["probe_data"] = True
++                A["pp"].append((int(ts), s0 + n))
++                _match(A["pa"], A["pp"], A["blocks"])
++            return
++        if i != A["i"] or len(parts) < 3:
++            return
++        if len(A["chans"]) < 64:
++            A["chans"].add(ch)
++        if ch != A["ttl_ch"] and ch != A["pd_ch"]:
++            return
++        x = np.frombuffer(parts[2], dtype=np.float32)[:n]
++        if A["fs"] is None:
++            _adc_init(float(c.get("sample_rate") or analog.get("fs", 30300.5)))
++        if ch == A["ttl_ch"]:
++            for sm, lv in A["schmitt"].feed(x, s0):
++                A["edges"].append((sm, lv))
++                A["meter"].ttl_edge(sm)
++                A["n_edges"] += 1
++            A["a_end"] = s0 + n
++            if ts is not None:
++                A["pa"].append((int(ts), s0 + n))
++                A["pa_s"].append((int(ts), s0 + n))
++                _match(A["pa"], A["pp"], A["blocks"])
++                _match(A["pa_s"], A["ps"], A["spikes"])
++        elif A["pd"] is not None:
++            A["onsets"].extend(A["pd"].feed(x, s0))
++        while A["onsets"] and A["onsets"][0] <= A["a_end"]:  # only once the TTL edges up to there are in
++            A["meter"].light_onset(A["onsets"].pop(0))
++
++    def _spike_anchor(ts, sn):
++        """Newest spike of one Open Ephys cycle ~ the end of the probe's block (see adc_ttl.ClockLink)."""
++        g = A["grp"]
++        if g is None or ts - g[0] > 3:
++            if g is not None and A["fs"]:
++                A["ps"].append((g[0], g[1]))
++                _match(A["pa_s"], A["ps"], A["spikes"])
++            A["grp"] = [ts, sn]
++        elif sn > g[1]:
++            g[1] = sn
++
++    def _link(now):
++        if A["fs"] is None:
++            return None
++        if A["blocks"].fit():
++            return A["blocks"]
++        if A["spikes"].fit():
++            return A["spikes"]
++        if now - A["t_first"] > 20.0:                        # nothing to link with: assume a common start
++            A["assumed"] = True
++            return "assumed"
++        return None
++
++    def _flush_edges(now):
++        if not A["edges"]:
++            return
++        lk = _link(now)
++        if lk is None:
++            return
++        a = np.asarray(A["edges"], dtype=np.int64)
++        A["edges"] = []
++        if lk == "assumed":
++            ps = a[:, 0] * (A["fs_p"] / A["fs"])
++        else:
++            A["assumed"] = False
++            ps = lk.convert(a[:, 0])
++        ps = np.rint(ps - float(analog.get("offset_ms", 0.0)) * A["fs_p"] / 1000.0).astype(np.int64)
++        out_q.put(("ttl", A["tsrc"], ps, np.full(len(ps), A["line"], np.int16), a[:, 1].astype(np.int8)))
++        A["ana"].extend(zip(ps.tolist(), a[:, 1].tolist()))
++        del A["ana"][:-400]
++
++    def _adc_status(now):
++        st = state[A["i"]]
++        d = {"age": (now - st["last_rx"]) if st["last_rx"] else None, "heartbeat": st["hb_ok"], "msgs": st["msgs"],
++             "port": sources[A["i"]]["port"], "fs": A["fs"], "channels": sorted(A["chans"])[:16],
++             "ttl_channel": A["ttl_ch"], "pd_channel": A["pd_ch"], "edges": A["n_edges"],
++             "waiting": len(A["edges"]), "level": A["schmitt"].level, "thr": (A["schmitt"].lo, A["schmitt"].hi),
++             "ttl_range": A["schmitt"].take_range(), "assumed": A["assumed"], "probe_data": A["probe_data"]}
++        if A["fs"]:
++            lk = A["blocks"] if A["blocks"].ready() else A["spikes"]
++            d["clock"] = lk.info()
++            d["delay"] = A["meter"].stats()
++            if A["pd"] is not None:
++                d["pd_range"] = A["pd"].take_range()
++                d["pd_levels"] = (A["pd"].lo, A["pd"].hi)
++            if A["dig"] and A["ana"]:                        # the same edges on a digital line: a direct check
++                an = np.asarray(A["ana"], dtype=np.float64)
++                df = []
++                for sn, lv in A["dig"]:
++                    m = an[an[:, 1] == lv, 0]
++                    if len(m):
++                        k = float(m[np.argmin(np.abs(m - sn))] - sn)
++                        if abs(k) < 0.05 * A["fs_p"]:
++                            df.append(k / A["fs_p"] * 1000.0)
++                if len(df) >= 5:
++                    d["sync_check"] = {"n": len(df), "mean_ms": float(np.mean(df)), "sd_ms": float(np.std(df))}
++        out_q.put(("adc", d))
++
+     try:
+         while not stop_ev.is_set():
+             events = dict(poller.poll(20))
+@@ -124,6 +308,9 @@ def receiver_main(sources, out_q, stop_ev, name_offset=1):
+                     st["last_rx"] = time.time()
+                     if len(parts) < 2:
+                         continue
++                    if A is not None and parts[0][:4] == b"DATA":
++                        _data(i, parts)
++                        continue
+                     try:
+                         h = _loads(parts[1])
+                     except ValueError:
+@@ -142,6 +329,8 @@ def receiver_main(sources, out_q, stop_ev, name_offset=1):
+                             out_q.put(("names", i, dict(st["names"])))
+                         sn = int(sp.get("sample_num", 0))
+                         buf_s[i].append((sn, ch))
++                        if A is not None and i == A["tsrc"] and h.get("timestamp") is not None:
++                            _spike_anchor(int(h["timestamp"]), sn)
+                         st["spikes"] += 1
+                         if sn > st["last_sample"]:
+                             st["last_sample"] = sn
+@@ -153,20 +342,26 @@ def receiver_main(sources, out_q, stop_ev, name_offset=1):
+                         line = parts[2][0]
+                         lvl = parts[2][1]
+                         buf_t[i].append((sn, line, 1 if lvl else 0))
++                        if A is not None and i == A["tsrc"] and line == A["line"]:
++                            A["dig"].append((sn, 1 if lvl else 0))
++                            del A["dig"][:-200]
+                         st["ttls"] += 1
+                         if sn > st["last_sample"]:
+                             st["last_sample"] = sn
+             now = time.time()
+             if now - last_flush > 0.05:
+                 last_flush = now
+-                for i in range(len(sources)):
++                if A is not None:
++                    _flush_edges(now)
++                for i in range(n_src):
+                     if buf_s[i]:
+                         a = np.asarray(buf_s[i], dtype=np.int64)
+                         out_q.put(("spikes", i, a[:, 0].copy(), a[:, 1].astype(np.int32)))
+                         buf_s[i] = []
+                     if buf_t[i]:
+                         a = np.asarray(buf_t[i], dtype=np.int64)
+-                        out_q.put(("ttl", i, a[:, 0].copy(), a[:, 1].astype(np.int16), a[:, 2].astype(np.int8)))
++                        out_q.put(("ttl_raw" if A is not None else "ttl", i, a[:, 0].copy(), a[:, 1].astype(np.int16),
++                                   a[:, 2].astype(np.int8)))
+                         buf_t[i] = []
+             if now - last_status > 1.0:
+                 last_status = now
+@@ -178,6 +373,9 @@ def receiver_main(sources, out_q, stop_ev, name_offset=1):
+                             hb[i].close(linger=0)
+                         hb[i] = None
+                         state[i]["waiting"] = False
++                    if i >= n_src:
++                        _adc_status(now)
++                        continue
+                     st = state[i]
+                     out_q.put(("status", i, {"spikes": st["spikes"], "ttls": st["ttls"], "msgs": st["msgs"],
+                                             "age": (now - st["last_rx"]) if st["last_rx"] else None,
+diff --git a/liverf/settings.py b/liverf/settings.py
+index f9b07ce..70fee1f 100644
+--- a/liverf/settings.py
++++ b/liverf/settings.py
+@@ -25,7 +25,17 @@ DEFAULTS = {
+     "electrode_offset": 1,                  # 'Electrode 1' = channel 0
+     "ttl_source": 0,                        # which source's stream carries the stimulus TTL
+     "ttl_line": 0,                          # TTL line as Open Ephys numbers it (0-based)
+-    "delay_ms": 0.0,                        # TTL -> light delay to add (photodiode / camera measurement)
++    "ttl_mode": "analog",                   # "analog": threshold an ADC channel; "digital": TTL events of a stream
++    "adc": {"port": 5558,                   # data port of the ZMQ Interface that sends the OneBox-ADC stream
++                                            # (not 5557: every ZMQ Interface also uses its data port + 1)
++            "ttl_channel": 0,               # ADC input the stimulus TTL is wired to
++            "thr_v": 2.3, "hyst_v": 0.3,    # edge threshold and its hysteresis (V)
++            "pd_channel": 7,                # ADC input of the photodiode; -1 = none
++            "offset_ms": 0.0,               # measured constant error of the converted edges (subtracted)
++            "spike_post": 32},              # Spike Detector post-peak samples (clock link from spikes)
++    "delay_ms": 33.0,                       # TTL -> light delay to add (about two frames at 60 Hz)
++    "delay_auto": True,                     # use the delay the photodiode measures, once it has one
++    "settings_rev": 2,
+     "visrig_host": "192.168.10.2",
+     "oe_record": True,                      # VisRig may ask LiveRF to start / stop the Open Ephys recording
+     "oe_http_port": 37497,                  # Open Ephys GUI HTTP server
+@@ -54,6 +64,10 @@ def load():
+                 s[k].update(v)
+             else:
+                 s[k] = v
++        if int(saved.get("settings_rev", 1)) < 2:           # settings from before the analog TTL (1.1)
++            if float(s.get("delay_ms") or 0.0) == 0.0:
++                s["delay_ms"] = DEFAULTS["delay_ms"]        # the old default 0 was never a measured value
++            s["settings_rev"] = 2
+     except FileNotFoundError:
+         pass
+     except Exception:
+diff --git a/liverf/sim.py b/liverf/sim.py
+index f2c5395..8f6e7b8 100644
+--- a/liverf/sim.py
++++ b/liverf/sim.py
+@@ -183,17 +183,21 @@ class World:
+         self.ttl_queue = []        # (t, level)
+         self.extra = []            # stimulus-search trials: dict(t0, dt, rates (n_units, n_bins))
+ 
+-    def schedule_rfm(self, t0, frames, image_w, image_h, hold, fps, n_repeats, gaze=None):
++    def schedule_rfm(self, t0, frames, image_w, image_h, hold, fps, n_repeats, gaze=None, now_fn=None):
++        """now_fn: the clock; the run then never starts in the past (working out the drives takes a
++        moment, and an analog TTL trace that has already been sent cannot get an edge afterwards)."""
+         n = frames.shape[0]
+         dur = hold / fps
+         k = np.arange(n * n_repeats)
+-        onsets = t0 + k * dur
+         if gaze is None:
+             d_on, d_off = self.pop.drives(frames, image_w, image_h)
+             idx = k % n
+         else:                                   # one drive per presented frame (the eye moves)
+             d_on, d_off = self.pop.drives(frames[k % n], image_w, image_h, gaze)
+             idx = k
++        if now_fn is not None:
++            t0 = max(t0, now_fn() + 0.3)
++        onsets = t0 + k * dur
+         with self.lock:
+             self.sched = {"onsets": onsets, "frame": idx, "d_on": d_on, "d_off": d_off, "dur": dur,
+                           "end": onsets[-1] + dur}
+@@ -465,7 +469,15 @@ def ground_truth(world, block_target, rf_d=None):
+ 
+ # ---------------------------------------------------------------------- fake Open Ephys
+ class FakeOpenEphys(threading.Thread):
+-    def __init__(self, world, n_probes, base_port=5556, ttl_line=0, host="127.0.0.1", names="Electrode {n}"):
++    def __init__(self, world, n_probes, base_port=5556, ttl_line=0, host="127.0.0.1", names="Electrode {n}",
++                 adc_port=0, adc_fs=30300.5, adc_ppm=40.0, adc_start_s=0.0, adc_lag_s=0.0, adc_jitter_s=0.0015,
++                 screen_delay_s=0.033, digital_ttl=True, probe_data=False, ttl_channel=0, pd_channel=7,
++                 probe_data_channels=1):
++        """adc_port: also send a OneBox-ADC-like stream (the TTL as a 0.1 / 4.6 V square wave on
++        `ttl_channel`, a flickering photodiode on `pd_channel`) with its OWN clock: `adc_fs` Hz off by
++        `adc_ppm`, sample 0 `adc_start_s` before the probe's, blocks ending `adc_lag_s` (plus up to
++        `adc_jitter_s`) before the probe's block. The light, and with it every spike, then comes
++        `screen_delay_s` after the TTL. probe_data: send one probe channel as exact blocks."""
+         super().__init__(daemon=True, name="fake-open-ephys")
+         import zmq
+         self.zmq = zmq
+@@ -482,6 +494,20 @@ class FakeOpenEphys(threading.Thread):
+             rep.bind("tcp://%s:%d" % (host, base_port + 2 * p + 1))
+             self.pubs.append(pub)
+             self.reps.append(rep)
++        self.adc = None
++        if adc_port:
++            apub = self.ctx.socket(zmq.PUB)
++            apub.bind("tcp://%s:%d" % (host, adc_port))
++            arep = self.ctx.socket(zmq.REP)
++            arep.bind("tcp://%s:%d" % (host, adc_port + 1))
++            self.reps.append(arep)
++            self.adc = {"pub": apub, "fs": float(adc_fs), "fs_true": float(adc_fs) * (1.0 + adc_ppm * 1e-6),
++                        "start": float(adc_start_s), "lag": float(adc_lag_s), "jit": float(adc_jitter_s),
++                        "delay": float(screen_delay_s), "next": None, "et": [], "el": [], "ttl_ch": int(ttl_channel),
++                        "pd_ch": int(pd_channel), "rng": np.random.default_rng(11), "held": [], "p_next": None}
++        self.digital_ttl = bool(digital_ttl)
++        self.probe_data = bool(probe_data)
++        self.probe_data_channels = int(probe_data_channels)
+         self.stream_names = ["ProbeA", "ProbeB", "ProbeC", "ProbeD"][:n_probes]
+         self.t0 = None
+         self.stop_flag = False
+@@ -496,7 +522,36 @@ class FakeOpenEphys(threading.Thread):
+         header["message_num"] = self.msg_num
+         h = json.dumps(header).encode()
+         parts = [envelope + b"\0", h] + ([payload] if payload is not None else [])
+-        self.pubs[p].send_multipart(parts)
++        (self.adc["pub"] if p == "adc" else self.pubs[p]).send_multipart(parts)
++
++    def adc_to_probe(self, adc_sample):
++        """Ground truth: the probe sample number at the moment of an ADC sample."""
++        a = self.adc
++        return (np.asarray(adc_sample, np.float64) / a["fs_true"] - a["start"]) * self.world.fs
++
++    def _adc_block(self, now, ms):
++        a = self.adc
++        end = int((now - a["lag"] - a["rng"].uniform(0, a["jit"]) + a["start"]) * a["fs_true"])
++        if a["next"] is None:
++            a["next"] = max(0, end - 600)
++        if end <= a["next"]:
++            return
++        idx = np.arange(a["next"], end)
++        t = idx / a["fs_true"] - a["start"]                     # the moment of every sample (probe time, s)
++        et, el = np.asarray(a["et"]), np.asarray([a.get("lvl0", 0)] + a["el"])
++        lv = el[np.searchsorted(et, t, "right")]
++        lit = el[np.searchsorted(et + a["delay"], t, "right")]
++        ttl = (0.1 + 4.5 * lv + a["rng"].normal(0, 0.01, len(t))).astype(np.float32)
++        comb = ((t * 240.0) % 1.0) < 0.5                         # backlight flicker
++        pd = (0.05 + 0.6 * lit * comb + a["rng"].normal(0, 0.004, len(t))).astype(np.float32)
++        for ch, x in ((a["ttl_ch"], ttl), (a["pd_ch"], pd)):
++            self._send("adc", b"DATA", {"type": "data", "timestamp": ms, "data_size": 4 * len(x), "content": {
++                "stream": "OneBox-ADC", "channel_num": ch, "channel_name": "ADC%d" % ch, "num_samples": len(x),
++                "sample_num": int(a["next"]), "sample_rate": a["fs"]}}, x.tobytes())
++        a["next"] = end
++        if len(a["et"]) > 4000:                                  # old edges: keep only the level they left
++            a["lvl0"] = a["el"][1999]
++            del a["et"][:2000], a["el"][:2000]
+ 
+     def run(self):
+         zmq = self.zmq
+@@ -519,6 +574,31 @@ class FakeOpenEphys(threading.Thread):
+             now = self.now()
+             spikes, ttls = self.world.step(last, now)
+             last = now
++            ms = int(time.time() * 1000)
++            if self.adc is not None:                 # the light (and every spike) comes screen_delay after the TTL
++                dn = int(round(self.adc["delay"] * self.world.fs))
++                self.adc["held"].extend((p, s + dn, c) for p, s, c in spikes)
++                lim = int(now * self.world.fs)
++                spikes = [x for x in self.adc["held"] if x[1] < lim]
++                self.adc["held"] = [x for x in self.adc["held"] if x[1] >= lim]
++                for s, lv in ttls:
++                    self.adc["et"].append(s / self.world.fs)
++                    self.adc["el"].append(int(lv))
++                self._adc_block(now, ms)
++                if not self.digital_ttl:
++                    ttls = []
++            if self.probe_data:
++                pe = int(now * self.world.fs)
++                if self.adc is not None and self.adc["p_next"] is None:
++                    self.adc["p_next"] = pe - 600
++                p0 = self.adc["p_next"] if self.adc is not None else pe - 600
++                if pe > p0:
++                    for ch in range(self.probe_data_channels):
++                        self._send(0, b"DATA", {"type": "data", "timestamp": ms, "content": {
++                            "stream": self.stream_names[0], "channel_num": ch, "num_samples": pe - p0,
++                            "sample_num": p0, "sample_rate": self.world.fs}}, np.zeros(pe - p0, np.float32).tobytes())
++                if self.adc is not None:
++                    self.adc["p_next"] = pe
+             for p, s, c in spikes:
+                 self._send(p, b"EVENT", {"type": "spike", "timestamp": int(time.time() * 1000),
+                                          "spike": {"stream": self.stream_names[p], "source_node": 102,
+@@ -531,7 +611,7 @@ class FakeOpenEphys(threading.Thread):
+                                          "content": {"stream": self.stream_names[0], "source_node": 100,
+                                                      "type": 3, "sample_num": s}}, payload)
+             # a little continuous data too, so the client's DATA filter is exercised
+-            if now - t_data > 0.1:
++            if now - t_data > 0.1 and not self.probe_data:
+                 t_data = now
+                 for p in range(len(self.pubs)):
+                     self._send(p, b"DATA", {"type": "data", "content": {
+@@ -594,8 +674,9 @@ class FakeVisRig(threading.Thread):
+         gaze = make_gaze(n_tot, seed=10 + self.run_count, frame_dur=self.hold / self.fps) if self.eye else None
+         t_start = self.oe.now() + 0.5
+         t_end = self.world.schedule_rfm(t_start, self.frames, self.geom.width_px, self.geom.height_px, self.hold,
+-                                        self.fps, self.n_repeats, gaze=gaze)
++                                        self.fps, self.n_repeats, gaze=gaze, now_fn=self.oe.now)
+         dur = self.hold / self.fps
++        t_start = t_end - n_tot * dur
+         sent = 0
+         rng = np.random.default_rng(self.run_count)
+         self.rfm_stop = False
+@@ -855,6 +936,11 @@ def main(argv=None):
+     ap.add_argument("--repeats", type=int, default=1)
+     ap.add_argument("--port", type=int, default=5556, help="first ZMQ data port")
+     ap.add_argument("--ttl-line", type=int, default=0)
++    ap.add_argument("--adc-port", type=int, default=0,
++                    help="also send an ADC stream (analog TTL + photodiode, own clock) on this port; 0 = none")
++    ap.add_argument("--no-digital-ttl", action="store_true", help="with --adc-port: no TTL events on the probe")
++    ap.add_argument("--probe-data", action="store_true", help="send one probe channel of continuous data")
++    ap.add_argument("--adc-lag-ms", type=float, default=0.0, help="ADC blocks end this much before the probe's")
+     ap.add_argument("--liverf-host", default="127.0.0.1")
+     ap.add_argument("--no-eye", action="store_true", help="no eye movements / pupil data")
+     ap.add_argument("--probe", default="np1", choices=["np1", "np2_1", "np2_4"],
+@@ -871,7 +957,8 @@ def main(argv=None):
+     layouts = [preset_layout("Probe%s" % "ABCD"[p], a.probe) for p in range(a.probes)]
+     table = load_rf_table(a.rf_csv) if a.rf_csv else None
+     world = World(Population(layouts, geom, rf_mode=a.rf_mode, rf_table=table))
+-    oe = FakeOpenEphys(world, a.probes, a.port, a.ttl_line)
++    oe = FakeOpenEphys(world, a.probes, a.port, a.ttl_line, adc_port=a.adc_port, digital_ttl=not a.no_digital_ttl,
++                       probe_data=a.probe_data, adc_start_s=0.0037, adc_lag_s=a.adc_lag_ms / 1000.0)
+     oe.start()
+     http = None
+     if a.oe_http_port:
+diff --git a/tests/test_e2e.py b/tests/test_e2e.py
+index c608400..5700126 100644
+--- a/tests/test_e2e.py
++++ b/tests/test_e2e.py
+@@ -10,7 +10,13 @@ def main():
+     frames = sim_frames_path()
+     s = copy.deepcopy(sm.DEFAULTS)
+     s.update(oe_host="127.0.0.1", visrig_host="127.0.0.1", frames_path=frames, analysis_s=3.0)
+-    sim = subprocess.Popen([sys.executable, "live_rf.py", "--sim", "--runs", "1"] + sys.argv[1:], stdout=subprocess.PIPE,
++    extra = list(sys.argv[1:])
++    if "--analog" in extra:                 # TTL as an analog trace on a fake ADC stream with its own clock
++        extra.remove("--analog")
++        extra += ["--adc-port", "5558", "--no-digital-ttl", "--probe-data"]
++    else:
++        s.update(ttl_mode="digital", delay_ms=0.0)
++    sim = subprocess.Popen([sys.executable, "live_rf.py", "--sim", "--runs", "1"] + extra, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True)
+     core = Core(s)
+     core.start()
+@@ -32,6 +38,7 @@ def main():
+     rid, res, st, log = core.snapshot()
+     idx = np.nonzero(res["polarity"] > 0)[0]
+     print("RF channels:", len(idx), "eye", st.get("eye"))
++    print("adc:", {k: st["adc"].get(k) for k in ("edges", "clock", "delay", "delay_used_ms")} if st.get("adc") else None)
+     from liverf.sim import Population
+     from liverf.probe import default_layout
+     from liverf.stimulus import ScreenGeometry
+diff --git a/tests/test_search_e2e.py b/tests/test_search_e2e.py
+index 1f8b5dc..d8d8573 100644
+--- a/tests/test_search_e2e.py
++++ b/tests/test_search_e2e.py
+@@ -14,6 +14,7 @@ FAST = {"dims": ["contrast", "direction", "spatial"], "reps": 3, "max_reps": 6,
+ def main():
+     frames = sim_frames_path()
+     s = copy.deepcopy(sm.DEFAULTS)
++    s.update(ttl_mode="digital", delay_ms=0.0)
+     s.update(oe_host="127.0.0.1", visrig_host="127.0.0.1", frames_path=frames, analysis_s=3.0,
+              oe_http_port=37498, rec_pre_s=2.0, rec_post_s=2.0)
+     s["sources"][0]["probe"] = "np1"
