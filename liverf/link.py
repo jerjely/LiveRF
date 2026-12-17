@@ -18,7 +18,8 @@ VisRig -> LiveRF
     eye        {run_name, frames, cx, cy, valid, px_per_mm}   median pupil position (camera px) during each
                RFM frame (frame number within the run), sent about twice a second during RFM runs
 LiveRF -> VisRig
-    hello      {version}
+    hello      {version, caps, run_files_port}     caps "run_files": LiveRF takes a recorded run's files over TCP
+               (run_files.py, a separate connection per file - not part of this UDP link)
     set_spot   {azi, ele, diam (optional), show (optional), to_rows: "" | "selected" | "all", note}
                moves VisRig's RF spot finder (and optionally copies azi / ele to the SC battery
                location rows). Ignored by VisRig while a stimulus is running.

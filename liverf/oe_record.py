@@ -11,6 +11,7 @@ All HTTP calls run in a worker thread; the core loop only queues requests and re
 from __future__ import annotations
 
 import json
+import os
 import queue
 import re
 import threading
@@ -19,6 +20,29 @@ import urllib.error
 import urllib.request
 
 OE_HTTP_PORT = 37497
+
+
+_REC_DIR = re.compile(r'<PROCESSOR name="Record Node".*?<PROCESSOR_PARAMETERS[^>]*?\bdirectory="([^"]*)"', re.S)
+
+
+def config_record_dirs(paths=None):
+    """Recording directories of the Record Nodes in Open Ephys's own saved configs on this PC (newest config
+    first) - a second way to find where recordings go if the HTTP server does not say."""
+    if paths is None:
+        from .probe import openephys_live_configs
+        paths = openephys_live_configs()
+    out = []
+    for p in paths:
+        try:
+            with open(p, encoding="utf-8", errors="replace") as f:
+                txt = f.read()
+        except OSError:
+            continue
+        for d in _REC_DIR.findall(txt):
+            d = d.replace("&amp;", "&")
+            if d and d not in out:
+                out.append(d)
+    return out
 
 
 def safe_name(name):
@@ -80,6 +104,9 @@ class Recorder:
         self.saw_run_start = False
         self.last_error = ""
         self._prev_names = None      # Open Ephys naming before we changed it
+        self._pending_folder = ("", {})
+        self.folders = {}            # run name -> its recording folder on this PC (for VisRig's run files)
+        self.parents = []            # Open Ephys recording directories seen, newest first
         self._quit = False
         self.th = threading.Thread(target=self._worker, name="liverf-oe-record", daemon=True)
         self.th.start()
@@ -122,6 +149,53 @@ class Recorder:
     def quit(self):
         self._quit = True
         self.q.put(("quit", ""))
+
+    # ------------------------------------------------------------------ where a run was recorded
+    @staticmethod
+    def folder_name(run_name):
+        """The folder Open Ephys makes for a run we started (prepend NONE, base = run name, append NONE)."""
+        return "NONE%sNONE" % safe_name(run_name)
+
+    def _note_folder(self, run_name, info):
+        """Remember the recording directories Open Ephys reports and, if it is on this PC, the run's folder."""
+        cand = []
+        for n in (info or {}).get("record_nodes") or []:
+            if isinstance(n, dict) and n.get("parent_directory"):
+                cand.append(str(n["parent_directory"]))
+        if (info or {}).get("parent_directory"):
+            cand.append(str(info["parent_directory"]))
+        try:
+            cand += [d for d in config_record_dirs() if d not in cand]
+        except Exception:
+            pass
+        cand = [c for c in cand if c and os.path.isabs(c) and os.path.isdir(c)]     # on this PC, and real
+        with self.lock:
+            for c in reversed(cand):
+                if c in self.parents:
+                    self.parents.remove(c)
+                self.parents.insert(0, c)
+            del self.parents[12:]
+        f = self.folder_for(run_name)
+        if f:
+            with self.lock:
+                self.folders[str(run_name)] = f
+                while len(self.folders) > 300:
+                    self.folders.pop(next(iter(self.folders)))
+        return f
+
+    def folder_for(self, run_name):
+        """The Open Ephys recording folder of a run started through LiveRF, or None. Works after a restart of
+        LiveRF too, as long as the folder is still in one of the remembered recording directories."""
+        with self.lock:
+            f = self.folders.get(str(run_name))
+            parents = list(self.parents)
+        if f and os.path.isdir(f):
+            return f
+        for par in parents:
+            f = os.path.join(par, self.folder_name(run_name))
+            if os.path.isdir(f):
+                return f
+        return None
 
     # ------------------------------------------------------------------ worker
     def _worker(self):
@@ -217,6 +291,12 @@ class Recorder:
             self.started_at = time.time()
             self.stop_at = None
         self.log("● Open Ephys recording started: %s (stimulus starts in %.0f s)" % (safe_name(run_name), self.pre_s))
+        try:
+            info = self.oe.recording()
+        except Exception:
+            info = cur if isinstance(locals().get("cur"), dict) else {}
+        self._pending_folder = (run_name, info)
+        self._note_folder(run_name, info)
         t_end = time.time() + self.pre_s
         while time.time() < t_end:                  # pre padding; a release cancels it
             try:
@@ -232,6 +312,10 @@ class Recorder:
             time.sleep(0.05)
         with self.lock:
             self.ready_sent = True
+        if self._note_folder(run_name, self._pending_folder[1]) is None:
+            self.log("note: the recording folder %s was not found (%s) - VisRig's files for this run cannot be filed "
+                     "with it" % (self.folder_name(run_name), ("looked in " + ", ".join(self.parents[:3])) if self.parents
+                                  else "Open Ephys did not say where it records"))
         self.reply("record_ready", ok=True, run_name=run_name, padded_s=self.pre_s)
 
     def _restore_names(self):

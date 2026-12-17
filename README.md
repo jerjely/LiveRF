@@ -12,6 +12,25 @@ It also runs an **adaptive stimulus search** (see *Stimulus search* below): VisR
 
 ![All receptive fields of the recording on the screen, with the search targets](docs/screenshots/targets.png)
 
+
+## Run files from VisRig (1.2)
+
+After a run that VisRig asked LiveRF to record, VisRig sends that run's own files - the eye video, the pupil log, the frame / event / TTL logs and the run settings - and LiveRF puts them in a `VisRig` folder inside the run's Open Ephys recording:
+
+```
+D:\NPX\<session>\NONE<run name>NONE\
+    Record Node 101\        Open Ephys data
+    VisRig\                 <run>.avi, <run>_pupil.csv, <run>_frames.csv, <run>_events.jsonl, <run>_run.json, ...
+```
+
+- Only runs recorded through LiveRF are taken (LiveRF knows their folder); a recording started by hand, search rounds and unrecorded runs are not.
+- LiveRF finds the folder from the directory Open Ephys reports over HTTP, or from the Record Node directory in Open Ephys's own saved config, and remembers the directories, so files sent later (also after LiveRF was restarted) still find their recording.
+- Every file is written as `.part`, checked (size and SHA-256) and only then renamed. An existing file is never replaced; a second send of the same file changes nothing.
+- Connections are accepted only from the VisRig PC of the link.
+- Setup → Connections: on / off and the folder name. TCP port 47612 must be open in Windows Firewall on this PC:
+  `New-NetFirewallRule -DisplayName "LiveRF run files from VisRig" -Direction Inbound -Protocol TCP -LocalPort 47612 -RemoteAddress <VisRig PC> -Action Allow`
+- Needs VisRig 3.1 or later.
+
 ## How it works
 
 ```

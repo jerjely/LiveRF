@@ -18,6 +18,7 @@ from .engine import Engine, Source
 from .link import LIVERF_PORT, VISRIG_PORT, Link
 from .oe_source import receiver_main
 from .probe_protocol import PROBE_CAP
+from .run_files import safe_name
 from .search import Search, make_targets, manual_targets, tile_targets
 from .probe import (default_layout, describe, layout_from_settings, openephys_live_configs, preset_layout,
                     same_layout)
@@ -52,6 +53,12 @@ class Core:
         self.recorder = Recorder(log=self.log, reply=self._reply, host=self.s.get("oe_host", "127.0.0.1"),
                                  port=int(self.s.get("oe_http_port", 37497)), pre_s=float(self.s.get("rec_pre_s", 10)),
                                  post_s=float(self.s.get("rec_post_s", 10)), enabled=bool(self.s.get("oe_record", True)))
+        self.recorder.parents = [str(x) for x in (self.s.get("rec_parents") or [])]
+        from .run_files import Receiver
+        rf = self.s.get("run_files") or {}
+        self.files = Receiver(self.recorder.folder_for, self.log, self._file_peers, port=int(rf.get("port", 47612)),
+                              subfolder=rf.get("folder", "VisRig"))
+        self.files.enabled = bool(rf.get("enabled", True))
         self._rec_watch = None          # (run name, time the stimulus may start) while waiting for VisRig's run_start
         self.rf_find = {"state": "idle", "auto": False, "runs": 0, "counts": [], "max_runs": 4, "msg": "",
                         "t": 0.0, "version": 0}
@@ -89,6 +96,7 @@ class Core:
             pass
         self._stop_receiver()
         self.recorder.quit()
+        self.files.close()
         if self.link:
             self.link.close()
 
@@ -182,6 +190,10 @@ class Core:
             self.recorder.configure(host=self.s.get("oe_host", "127.0.0.1"), port=int(self.s.get("oe_http_port", 37497)),
                                     pre_s=float(self.s.get("rec_pre_s", 10)), post_s=float(self.s.get("rec_post_s", 10)),
                                     enabled=bool(self.s.get("oe_record", True)))
+        if getattr(self, "files", None) is not None:
+            rf = self.s.get("run_files") or {}
+            self.files.enabled = bool(rf.get("enabled", True))
+            self.files.subfolder = safe_name(rf.get("folder", "VisRig"))
         self._stop_receiver()
         self.layouts = self._layouts()
         sources = [Source(src["name"], int(src["channels"]), float(src.get("fs", 30000.0)), lay)
@@ -269,8 +281,11 @@ class Core:
                     eng.process()                 # the GUI never touches the engine, only results
                     now = time.time()
                     if now - last_hello > 5.0 and self.link:
+                        fs = self.files.snapshot()
                         self.link.send("hello", version=__version__,
-                                       caps=["oe_record"] if self.recorder.enabled else [])
+                                       caps=(["oe_record"] if self.recorder.enabled else [])
+                                       + (["run_files"] if fs["enabled"] else []),
+                                       run_files_port=fs["port"])
                         last_hello = now
                     if now - last_probe_check > 3.0:
                         last_probe_check = now
@@ -467,6 +482,10 @@ class Core:
                 self._rf_set("done", "%d RF channels after %d run(s) (+%d in the last, %s). Not enough? Map more "
                                      "adds another run." % (n, rf["runs"], gain, why))
 
+    def _file_peers(self):
+        """Who may send run files: the VisRig PC from the settings and the one the link last heard from."""
+        return {self.s.get("visrig_host"), self.visrig.get("host")}
+
     def _reply(self, mtype, **fields):
         if self.link:
             self.link.send(mtype, reliable=True, **fields)
@@ -488,6 +507,10 @@ class Core:
     def _status(self):
         self._rec_watchdog()
         self.status["oe_record"] = self.recorder.snapshot()
+        self.files.flush_log()
+        self.status["run_files"] = self.files.snapshot()
+        if self.recorder.parents != self.s.get("rec_parents"):
+            self.s["rec_parents"] = list(self.recorder.parents)        # saved with the settings by the GUI
         self.status["rf_find"] = {k: (list(v) if isinstance(v, list) else v) for k, v in self.rf_find.items()}
         eng = self.engine
         r = eng.run

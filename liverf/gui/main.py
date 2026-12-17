@@ -500,6 +500,18 @@ class SettingsDialog(QtWidgets.QDialog):
         self.sp_post.setSuffix(" s")
         self.sp_post.setValue(float(s.get("rec_post_s", 10)))
         f3.addRow("…and stops after it", self.sp_post)
+        rf = s.get("run_files") or {}
+        self.cb_files = QtWidgets.QCheckBox("Take each recorded run's files from VisRig (eye video, pupil and stimulus "
+                                            "logs) into its recording folder")
+        self.cb_files.setChecked(bool(rf.get("enabled", True)))
+        self.cb_files.setToolTip("After a run recorded through LiveRF, VisRig sends the run's files over TCP port %d and "
+                                 "LiveRF puts them in the folder named below, inside that run's Open Ephys recording.\n"
+                                 "Files are checked (size and SHA-256) and never replace an existing one. Allow the port "
+                                 "in Windows Firewall on this PC." % int(rf.get("port", 47612)))
+        f3.addRow(self.cb_files)
+        self.e_files = QtWidgets.QLineEdit(str(rf.get("folder", "VisRig")))
+        self.e_files.setToolTip("name of the folder made inside each recording, e.g. ...RFM1NONE\\VisRig")
+        f3.addRow("Folder for VisRig's files", self.e_files)
         self.sp_http = QtWidgets.QSpinBox()
         self.sp_http.setRange(1, 65535)
         self.sp_http.setValue(int(s.get("oe_http_port", 37497)))
@@ -619,6 +631,9 @@ class SettingsDialog(QtWidgets.QDialog):
         s["oe_record"] = self.cb_rec.isChecked()
         s["rec_pre_s"] = self.sp_pre.value()
         s["rec_post_s"] = self.sp_post.value()
+        s["run_files"] = dict(s.get("run_files") or {}, enabled=self.cb_files.isChecked(),
+                              folder=self.e_files.text().strip() or "VisRig")
+        s["run_files"].setdefault("port", 47612)
         s["oe_http_port"] = self.sp_http.value()
         s["bin_deg"] = self.sp_bin.value()
         s["score_thr"] = self.sp_thr.value()

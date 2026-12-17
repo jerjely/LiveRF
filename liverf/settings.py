@@ -41,6 +41,10 @@ DEFAULTS = {
     "oe_http_port": 37497,                  # Open Ephys GUI HTTP server
     "rec_pre_s": 10.0,                      # recording starts this long before the stimulus
     "rec_post_s": 10.0,                     # and stops this long after it
+    "run_files": {"enabled": True,          # take each recorded run's files from VisRig (eye video, logs) ...
+                  "port": 47612,            # ... over TCP on this port ...
+                  "folder": "VisRig"},      # ... into this folder inside the run's Open Ephys recording
+    "rec_parents": [],                      # Open Ephys recording directories seen (to find a run's folder later)
     "frames_path": "",
     "bin_deg": 2.5,
     "score_thr": 1.5,
