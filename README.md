@@ -18,11 +18,12 @@ It also runs an **adaptive stimulus search** (see *Stimulus search* below): VisR
 After a run that VisRig asked LiveRF to record, VisRig sends that run's own files - the eye video, the pupil log, the frame / event / TTL logs and the run settings - and LiveRF puts them in a `VisRig` folder inside the run's Open Ephys recording:
 
 ```
-D:\NPX\<session>\NONE<run name>NONE\
+D:\NPX\<session>\<run name>\
     Record Node 101\        Open Ephys data
     VisRig\                 <run>.avi, <run>_pupil.csv, <run>_frames.csv, <run>_events.jsonl, <run>_run.json, ...
 ```
 
+- From 1.2.1 the recording folder is called just `<run name>`. Up to 1.2.0 it was `NONE<run name>NONE`, because LiveRF sent the word NONE to Open Ephys for "nothing before / after the name" and Open Ephys used it literally; such folders are still found.
 - Only runs recorded through LiveRF are taken (LiveRF knows their folder); a recording started by hand, search rounds and unrecorded runs are not.
 - LiveRF finds the folder from the directory Open Ephys reports over HTTP, or from the Record Node directory in Open Ephys's own saved config, and remembers the directories, so files sent later (also after LiveRF was restarted) still find their recording.
 - Every file is written as `.part`, checked (size and SHA-256) and only then renamed. An existing file is never replaced; a second send of the same file changes nothing.

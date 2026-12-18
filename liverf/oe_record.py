@@ -153,8 +153,13 @@ class Recorder:
     # ------------------------------------------------------------------ where a run was recorded
     @staticmethod
     def folder_name(run_name):
-        """The folder Open Ephys makes for a run we started (prepend NONE, base = run name, append NONE)."""
-        return "NONE%sNONE" % safe_name(run_name)
+        """The folder Open Ephys makes for a run we started: the run name."""
+        return safe_name(run_name)
+
+    @staticmethod
+    def folder_names(run_name):
+        """That name, and the NONE<run>NONE form of recordings made with LiveRF 1.2.0 and earlier."""
+        return [safe_name(run_name), "NONE%sNONE" % safe_name(run_name)]
 
     def _note_folder(self, run_name, info):
         """Remember the recording directories Open Ephys reports and, if it is on this PC, the run's folder."""
@@ -192,9 +197,10 @@ class Recorder:
         if f and os.path.isdir(f):
             return f
         for par in parents:
-            f = os.path.join(par, self.folder_name(run_name))
-            if os.path.isdir(f):
-                return f
+            for name in self.folder_names(run_name):
+                f = os.path.join(par, name)
+                if os.path.isdir(f):
+                    return f
         return None
 
     # ------------------------------------------------------------------ worker
@@ -275,7 +281,9 @@ class Recorder:
                                 if cur.get(k) is not None}
         except Exception:
             self._prev_names = None
-        self.oe.set_recording(prepend_text="NONE", base_text=safe_name(run_name), append_text="NONE",
+        # nothing before or after the run name. (Up to 1.2.0 LiveRF sent the word NONE here, which Open Ephys
+        # took literally: folders were called NONE<run>NONE.)
+        self.oe.set_recording(prepend_text="", base_text=safe_name(run_name), append_text="",
                               start_new_directory="true")
         self.oe.set_mode("RECORD")
         t0 = time.time()

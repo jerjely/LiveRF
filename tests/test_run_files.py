@@ -202,6 +202,10 @@ def test_recorder_finds_the_folder():
         assert _wait(lambda: replies, 5)
         assert r.folder_for("2026_12_16_X_SC_C_G1") is None and [x for x in logs if "was not found" in x]
         r.stop_now()
+        # from 1.2.1 the folder is the plain run name (no NONE before and after)
+        assert oe.rec["prepend_text"] == "" and oe.rec["append_text"] == "" and oe.rec["base_text"] == "2026_12_16_X_SC_C_G1"
+        os.makedirs(os.path.join(parent, "2026_12_16_X_SC_C_G1"))
+        assert r.folder_for("2026_12_16_X_SC_C_G1") == os.path.join(parent, "2026_12_16_X_SC_C_G1")
         # after a restart of LiveRF the remembered recording directory is enough
         r2 = Recorder(lambda t: None, lambda t, **k: None, port=37612, enabled=False)
         assert r2.folder_for(RUN) is None
