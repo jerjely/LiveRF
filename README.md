@@ -32,6 +32,13 @@ D:\NPX\<session>\<run name>\
   `New-NetFirewallRule -DisplayName "LiveRF run files from VisRig" -Direction Inbound -Protocol TCP -LocalPort 47612 -RemoteAddress <VisRig PC> -Action Allow`
 - Needs VisRig 3.1 or later.
 
+## Stopping cleanly (1.2.2)
+
+- **LiveRF waits for Open Ephys to stop.** After asking Open Ephys to stop a recording, LiveRF waits until Open Ephys reports that it has left RECORD, and 1.5 s more for the files to close, before the next recording may start. Before, a run that followed closely could find Open Ephys still in RECORD, take that for a recording started by hand, and go into the previous run's folder with nobody to stop it.
+- If Open Ephys is still recording 20 s after the stop, the log says so (`STILL RECORDING`) and the next recording is refused rather than written into the old one. Stop it in Open Ephys and run again.
+- A recording you start by hand is still never renamed or stopped.
+- **Stop in Find receptive fields also stops a run that is on its way.** If Stop is pressed after LiveRF asked VisRig for the next sparse-noise run but before VisRig had it, VisRig used to play that run anyway. LiveRF now stops it when VisRig announces it (recording request or run start) and starts no recording for it. Other stimuli, and RFM runs you start in VisRig yourself, are not affected.
+
 ## How it works
 
 ```

@@ -79,3 +79,77 @@ if __name__ == "__main__":
     test_record_cycle()
     test_no_open_ephys()
     print("ok")
+
+
+class _SlowOE:
+    """Open Ephys that keeps recording for `lag` s after being told to stop (closing its files)."""
+
+    def __init__(self, lag):
+        self.lag = lag
+        self._mode = "ACQUIRE"
+        self._until = 0.0
+        self.rec = {"base_text": "AUTO", "prepend_text": "", "append_text": ""}
+        self.started = []            # run names recordings were started with
+        self.overlap = False         # a recording was started while the previous one was still closing
+
+    def mode(self):
+        if self._mode == "CLOSING" and time.time() >= self._until:
+            self._mode = "ACQUIRE"
+        return "RECORD" if self._mode in ("RECORD", "CLOSING") else self._mode
+
+    def set_mode(self, mode):
+        self.mode()
+        if mode == "RECORD":
+            if self._mode == "CLOSING":
+                self.overlap = True
+            self._mode = "RECORD"
+            self.started.append(self.rec["base_text"])
+        elif mode == "ACQUIRE" and self._mode == "RECORD":
+            self._mode, self._until = "CLOSING", time.time() + self.lag
+        elif self._mode != "CLOSING":
+            self._mode = mode
+        return {}
+
+    def recording(self):
+        return dict(self.rec)
+
+    def set_recording(self, **kw):
+        self.rec.update({k: v for k, v in kw.items() if k != "start_new_directory"})
+        return {}
+
+
+def test_waits_for_open_ephys_to_stop():
+    """A second run right after the first: its recording starts only when Open Ephys has closed the first, under
+    its own name - it is not taken for a recording started by hand (1.2.2)."""
+    oe = _SlowOE(1.2)
+    replies, logs = [], []
+    r = Recorder(logs.append, lambda t, **k: replies.append((t, k)), pre_s=0.2, post_s=0.1, client=oe, settle_s=0.2)
+    try:
+        r.request("RFM1")
+        assert _wait(lambda: len(replies) == 1) and replies[0][1]["ok"]
+        r.run_started("RFM1")
+        r.release("RFM1")                 # Stop pressed
+        time.sleep(0.3)
+        assert oe.mode() == "RECORD" and r.snapshot()["state"] == "stopping"   # still closing: not idle yet
+        r.request("RFM2")                 # the next run asks while Open Ephys is still closing
+        assert _wait(lambda: len(replies) == 2, 10)
+        assert replies[1][1]["ok"] and not replies[1][1].get("already"), replies
+        assert oe.started == ["RFM1", "RFM2"] and not oe.overlap
+        r.release("RFM2")
+        assert _wait(lambda: oe.mode() == "ACQUIRE" and r.snapshot()["state"] == "idle", 5)
+        assert oe.rec["base_text"] == "AUTO"
+        # Open Ephys that does not stop at all: said so, and the next run is refused instead of recorded into it
+        oe.lag = 1e9
+        Recorder.STOP_WAIT_S = 1.0
+        replies.clear()
+        r.request("RFM3")
+        assert _wait(lambda: replies) and replies[0][1]["ok"]
+        r.release("RFM3")
+        assert _wait(lambda: any("STILL RECORDING" in x for x in logs), 5)
+        replies.clear()
+        r.request("RFM4")
+        assert _wait(lambda: replies, 5) and replies[0][1]["ok"] is False
+        assert oe.started[-1] == "RFM3"
+    finally:
+        Recorder.STOP_WAIT_S = 20.0
+        r.quit()

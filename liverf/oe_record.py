@@ -6,6 +6,12 @@ names the recording folder after the run, waits `pre_s`, then answers "record_re
 stimulus. `post_s` after VisRig's run_end it stops the recording again (back to acquiring, so the live maps keep
 running). A recording the user started by hand is never touched.
 
+Stopping is only done when Open Ephys says so (1.2.2): after asking it to stop, LiveRF waits until Open Ephys has
+left RECORD and then a moment longer for the files to close, before it starts the next recording. Until then
+the next run waits, so it cannot find Open Ephys still in RECORD from the previous run and take that for a
+recording started by hand (which sent the next run into the previous run's folder, with nobody to stop it). If
+Open Ephys does not stop at all, LiveRF says so and refuses the next recording instead of recording into it.
+
 All HTTP calls run in a worker thread; the core loop only queues requests and reads the results.
 """
 from __future__ import annotations
@@ -86,14 +92,19 @@ class Recorder:
     """Starts / stops Open Ephys recordings for VisRig runs. Thread-safe; reply(type, **fields) sends a message to
     VisRig, log(text) writes to LiveRF's log."""
 
+    STOP_WAIT_S = 20.0      # how long Open Ephys gets to leave RECORD after a stop
+
     def __init__(self, log, reply, host="127.0.0.1", port=OE_HTTP_PORT, pre_s=10.0, post_s=10.0, enabled=True,
-                 client=None):
+                 client=None, settle_s=1.5):
         self.log = log
         self.reply = reply
         self.oe = client or OEHttp(host, port)
         self.pre_s = float(pre_s)
         self.post_s = float(post_s)
         self.enabled = bool(enabled)
+        self.settle_s = float(settle_s)   # after Open Ephys left RECORD: time for the files to close
+        self._stopped_at = None           # when we last asked Open Ephys to stop a recording of ours
+        self._stop_failed = False         # ... and it was still recording when we gave up waiting
         self.q = queue.Queue()
         self.lock = threading.Lock()
         self.state = "idle"          # idle | starting | recording | stopping
@@ -259,6 +270,15 @@ class Recorder:
             self._fail(run_name, "Open Ephys HTTP server not reachable at %s (%s) - is Open Ephys running, and "
                                  "File → HTTP server on?" % (self.oe.base, e))
             return
+        if mode == "RECORD" and self._stop_failed:
+            # our own previous recording never left RECORD: finish stopping it, do not record into it. (Once
+            # Open Ephys was seen out of RECORD, a recording found later was started by hand.)
+            self.log("Open Ephys is still closing the previous recording - waiting before %s starts" % run_name)
+            if not self._wait_stopped(again=True):
+                self._fail(run_name, "Open Ephys is still recording the previous run and did not stop - stop it "
+                                     "in Open Ephys, then run again")
+                return
+            mode = self.oe.mode()
         if mode == "RECORD":                        # the user is recording already: leave it alone
             self.log("Open Ephys is already recording (started by hand) - %s goes into that recording" % run_name)
             self.reply("record_ready", ok=True, run_name=run_name, already=True, padded_s=0.0)
@@ -333,12 +353,46 @@ class Recorder:
             except Exception:
                 pass
 
+    def _wait_stopped(self, again=False):
+        """Wait until Open Ephys has left RECORD (asking again half-way, or at once with again=True), then
+        settle_s more for the files to close. False if it is still recording after STOP_WAIT_S."""
+        t0 = time.time()
+        asked = not again
+        while True:
+            try:
+                rec = self.oe.mode() == "RECORD"
+            except (urllib.error.URLError, OSError, ValueError):
+                rec = True                            # no answer: not known to have stopped
+            if not rec:
+                break
+            el = time.time() - t0
+            if el >= self.STOP_WAIT_S:
+                self._stop_failed = True
+                return False
+            if not asked or el >= self.STOP_WAIT_S / 2 and asked is True:
+                asked = "twice"
+                try:
+                    self.oe.set_mode("ACQUIRE")
+                except (urllib.error.URLError, OSError, ValueError):
+                    pass
+            time.sleep(0.2)
+        self._stop_failed = False
+        time.sleep(self.settle_s)
+        return True
+
     def _stop(self, why):
         with self.lock:
             run = self.run
+            if self.state != "idle":
+                self.state = "stopping"
+                self.stop_at = self.stop_at or time.time()
+        stopped = True
         try:
             if self.oe.mode() == "RECORD":
                 self.oe.set_mode("ACQUIRE")           # keep acquiring: the live maps need the data stream
+                self._stopped_at = time.time()
+                stopped = self._wait_stopped()
+                self._stopped_at = time.time()
         finally:
             self._restore_names()
             with self.lock:
@@ -347,4 +401,8 @@ class Recorder:
                 self.run = None
                 self.stop_at = None
                 self.started_at = None
-        self.log("■ Open Ephys recording stopped: %s (%.0f s, %s)" % (safe_name(run) if run else "-", dur, why))
+        if stopped:
+            self.log("■ Open Ephys recording stopped: %s (%.0f s, %s)" % (safe_name(run) if run else "-", dur, why))
+        else:
+            self.log("⚠ Open Ephys was asked to stop recording %s (%s) but is STILL RECORDING after %.0f s - stop it "
+                     "in Open Ephys" % (safe_name(run) if run else "-", why, self.STOP_WAIT_S))

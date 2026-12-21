@@ -60,6 +60,8 @@ class Core:
                               subfolder=rf.get("folder", "VisRig"))
         self.files.enabled = bool(rf.get("enabled", True))
         self._rec_watch = None          # (run name, time the stimulus may start) while waiting for VisRig's run_start
+        self._rf_asked = False          # play_stimulus sent and VisRig's run has not started yet
+        self._rf_cancel_until = 0.0     # Stop pressed while such a run was pending: stop it when it shows up
         self.rf_find = {"state": "idle", "auto": False, "runs": 0, "counts": [], "max_runs": 4, "msg": "",
                         "t": 0.0, "version": 0}
         self.search_covered = set()          # channels targeted in earlier tiling rounds
@@ -432,8 +434,27 @@ class Core:
         st = self.rf_find["state"]
         if st in ("sent", "playing") and self.link:
             self.link.send("stop_stimulus", reliable=True, stimulus="rfm")
+        if st == "sent" or self._rf_asked:
+            # VisRig may not have the run yet (the request is still on its way, or it is between the request and
+            # the Open Ephys handshake) and then ignores this stop: stop the run when it announces itself
+            self._rf_cancel_until = time.time() + 90.0 + self.recorder.pre_s
+        self._rf_asked = False
         if st in ("request", "sent", "playing", "evaluating"):
             self._rf_set("stopped", "stopped - the maps so far are kept")
+
+    def _rf_cancelled(self, run_name, stimulus):
+        """A sparse-noise run that LiveRF asked for and the user then stopped before VisRig had started it is
+        showing up now (record request or run start): tell VisRig to stop it. True if that was the case."""
+        if time.time() >= self._rf_cancel_until or self.rf_find["state"] != "stopped":
+            return False
+        is_rfm = stimulus == "rfm" if stimulus is not None else "RFM" in str(run_name or "").upper()
+        if not is_rfm:
+            return False
+        self._rf_cancel_until = 0.0
+        self.log("Find receptive fields: VisRig started %s after Stop - stopping it" % (run_name or "the run"))
+        if self.link:
+            self.link.send("stop_stimulus", reliable=True, stimulus="rfm")
+        return True
 
     def _rf_find_tick(self):
         rf = self.rf_find
@@ -455,9 +476,12 @@ class Core:
                     rf["version"] += 1
                 return
             self.link.send("play_stimulus", reliable=True, stimulus="rfm", requested_by="LiveRF")
+            self._rf_asked = True
+            self._rf_cancel_until = 0.0
             rf["t"] = now
             self._rf_set("sent", "VisRig asked to play sparse noise (run %d)" % (rf["runs"] + 1))
         elif rf["state"] == "sent" and now - rf["t"] > 45.0 + self.recorder.pre_s:
+            self._rf_asked = False
             self._rf_set("stopped", "VisRig did not start the sparse noise - check VisRig")
         elif rf["state"] == "evaluating" and now >= rf["t"]:
             res = self.engine.analyze(score_thr=float(self.s["score_thr"]))
@@ -552,6 +576,8 @@ class Core:
                     self.visrig["rfm"] = m["rfm"]
                 if m.get("geometry"):
                     self._geometry(m["geometry"], m.get("rfm"))
+            elif t == "record_request" and self._rf_cancelled(m.get("run_name"), None):
+                pass                                   # the run Stop was pressed for: no recording, VisRig told to stop
             elif t == "record_request":
                 self._rec_watch = (m.get("run_name"), time.time() + self.recorder.pre_s + 20.0)
                 if self.search.block is not None and self.search.state == "sent":
@@ -561,6 +587,9 @@ class Core:
                 self._rec_watch = None
                 self.recorder.release(m.get("run_name"))
             elif t == "run_start":
+                self._rf_cancelled(m.get("run_name"), m.get("stimulus"))
+                if m.get("stimulus") == "rfm":
+                    self._rf_asked = False
                 if m.get("stimulus") == "rfm" and self.rf_find["state"] in ("sent", "request"):
                     self._rf_set("playing", "sparse noise run %d playing (%s)" % (self.rf_find["runs"] + 1,
                                                                                  m.get("run_name")))
